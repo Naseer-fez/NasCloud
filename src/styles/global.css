@@ -1,6 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* ==========================================================================
+   Global Base & Typography Styles
+   ========================================================================== */
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html, body, #root {
   min-height: 100vh;
@@ -10,58 +14,108 @@ html, body, #root {
 body {
   color: var(--text-primary);
   font-family: var(--font);
-  background: transparent;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--duration-normal) var(--ease-apple), color var(--duration-normal) var(--ease-apple);
 }
 
 button, input, select, textarea {
   font-family: var(--font);
-  font-size: inherit;
+  font-size: 1.15rem;
 }
 
-/* Global Buttons */
+/* ==========================================================================
+   Hand-Drawn Button Styles
+   ========================================================================== */
 button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-btn);
   cursor: pointer;
-  padding: 8px 16px;
-  font-weight: 500;
+  padding: 8px 18px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-0.4deg);
   transition: 
     background var(--duration-fast) var(--ease-apple),
     border-color var(--duration-fast) var(--ease-apple),
-    opacity var(--duration-fast) var(--ease-apple),
-    transform var(--duration-fast) var(--ease-apple);
+    box-shadow var(--duration-fast) var(--ease-apple),
+    transform var(--duration-fast) var(--ease-spring);
 }
 
 button:hover:not(:disabled) {
-  background: var(--bg-tertiary);
-  border-color: var(--border-visible);
+  transform: scale(1.02) rotate(-0.1deg) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
+  background: var(--bg-secondary);
 }
 
 button:active:not(:disabled) {
-  transform: scale(0.97); /* Soft press */
+  transform: scale(0.98) translateY(2px);
+  box-shadow: 1px 1px 0px var(--border-visible);
 }
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.4;
+  opacity: 0.5;
+  filter: grayscale(0.6);
+  box-shadow: none;
 }
 
-/* Global Inputs */
+/* Button Semantic Variants */
+.primary {
+  color: var(--sticky-text, #1f2937);
+  font-weight: 700;
+  background: var(--accent-gradient);
+  border: 2px solid var(--border-visible);
+}
+
+.primary:hover:not(:disabled) {
+  background: #fde047;
+}
+
+.danger {
+  color: #ffffff;
+  background: var(--danger);
+  border: 2px solid var(--border-visible);
+}
+
+.danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.ghost {
+  background: transparent;
+  border: 2px solid transparent;
+  box-shadow: none;
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-visible);
+  box-shadow: 2px 2px 0px var(--border-visible);
+}
+
+/* ==========================================================================
+   Hand-Drawn Inputs, Textareas & Selects
+   ========================================================================== */
 input, textarea, select {
   width: 100%;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
   outline: none;
-  padding: 10px 14px;
+  padding: 8px 14px;
+  font-size: 1.15rem;
+  box-shadow: 2px 2px 0px rgba(31, 41, 55, 0.1);
   transition: 
     border-color var(--duration-fast) var(--ease-apple),
     box-shadow var(--duration-fast) var(--ease-apple),
@@ -70,86 +124,93 @@ input, textarea, select {
 
 input:focus, textarea:focus, select:focus {
   background: var(--bg-elevated);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(81, 105, 100, 0.15);
+  border-color: var(--border-visible);
+  box-shadow: 3px 3px 0px var(--border-visible);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.7;
+  font-style: italic;
 }
 
 a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity var(--duration-fast);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast), opacity var(--duration-fast);
 }
 
 a:hover {
-  opacity: 0.8;
+  color: var(--accent-blue);
+  opacity: 0.85;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
-/* Button Semantic Variants */
-.primary {
-  color: #1e1e1e;
-  font-weight: 700;
-  background: var(--accent-gradient);
-  border: 0;
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.85rem; }
+h3 { font-size: 1.45rem; }
+h4 { font-size: 1.25rem; }
+
+/* ==========================================================================
+   Decorative Helpers (Tape, Holes, Ruled Lines)
+   ========================================================================== */
+.tape-top {
+  position: relative;
 }
 
-.primary:hover:not(:disabled) {
-  opacity: 0.9;
+.tape-top::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 70px;
+  height: 22px;
+  background: var(--tape-color);
+  backdrop-filter: blur(2px);
+  border-left: 2px dashed rgba(0, 0, 0, 0.15);
+  border-right: 2px dashed rgba(0, 0, 0, 0.15);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 5;
 }
 
-.danger {
-  color: #FFFFFF;
-  background: var(--danger);
-  border: 0;
+.notebook-ruled {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    var(--notebook-rule) 28px
+  );
+  line-height: 28px;
 }
 
-.danger:hover:not(:disabled) {
-  opacity: 0.9;
-}
-
-.ghost {
-  background: transparent;
-  border: 1px solid transparent;
-}
-
-.ghost:hover:not(:disabled) {
-  background: var(--border-subtle);
-  border-color: transparent;
-}
-
-/* Scrollbars override using CSS variables */
+/* ==========================================================================
+   Custom Minimal Scrollbars
+   ========================================================================== */
 ::-webkit-scrollbar {
   width: var(--scrollbar-width);
   height: var(--scrollbar-width);
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb-bg);
-  background-image: var(--scrollbar-logo-url);
-  background-repeat: no-repeat;
-  background-position: 50% calc(100% - 5px);
-  background-size: var(--scrollbar-logo-size) var(--scrollbar-logo-size);
-  border-radius: var(--radius-full);
-  border: var(--scrollbar-border-size) solid transparent;
-  background-clip: padding-box;
-  transition: background-color var(--duration-fast) var(--ease-apple), background-image var(--duration-fast) var(--ease-apple);
+  border-radius: var(--radius-sketch-sm);
+  border: 2px solid var(--border-visible);
+  transition: background-color var(--duration-fast) var(--ease-apple);
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--scrollbar-thumb-hover-bg);
-  background-image: var(--scrollbar-logo-active-url);
-}
-
-body.is-scrolling ::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb-hover-bg);
-  background-image: var(--scrollbar-logo-active-url);
 }

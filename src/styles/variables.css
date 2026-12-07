@@ -1,51 +1,68 @@
 :root {
   /* ==========================================
-     Forest Dawn Theme (Default)
-     "The Crack" — 5:35 AM, dawn light breaking
-     through an ancient forest canopy
+     Theme Foundations (Default: Paper & Ink)
      ========================================== */
-  --bg-primary: transparent;
-  --bg-elevated: rgba(18, 35, 48, 0.6);
-  --bg-secondary: rgba(20, 45, 60, 0.5);
-  --bg-tertiary: rgba(25, 55, 75, 0.5);
-  --bg-sidebar: rgba(14, 30, 42, 0.7);
+  --bg-primary: #faf7f0;
+  --bg-elevated: #ffffff;
+  --bg-secondary: #f4efe4;
+  --bg-tertiary: #ebe3d3;
+  --bg-sidebar: #fdfbf7;
 
-  --text-primary: #ffffff;
-  --text-secondary: #dce175;
-  --text-tertiary: rgba(255, 255, 255, 0.75);
+  /* Ink & Pencil Text */
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-tertiary: #6b7280;
 
-  --accent: #dce175;
-  --accent-hover: #e5e985;
-  --accent-gradient: linear-gradient(135deg, #dce175 0%, #c3d286 100%);
+  /* Ink & Highlighter Accents */
+  --accent: #1f2937;
+  --accent-hover: #111827;
+  --accent-gradient: linear-gradient(135deg, #fde047 0%, #fef08a 100%);
+  --accent-highlight: #fef08a;
+  --accent-blue: #2563eb;
 
-  /* Semantic Colors */
-  --success: #739d73;
-  --danger: #e06c75;
-  --warning: #dce175;
-  --info: #478ba1;
+  /* Stationery & Semantic Colors */
+  --notebook-rule: rgba(59, 130, 246, 0.12);
+  --notebook-margin: rgba(239, 68, 68, 0.45);
+  --sticky-yellow: #fef08a;
+  --sticky-green: #bbf7d0;
+  --sticky-pink: #fbcfe8;
+  --sticky-blue: #bae6fd;
+  --sticky-text: #1f2937;
+  --tape-color: rgba(255, 255, 255, 0.75);
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-visible: rgba(255, 255, 255, 0.22);
-  --border-accent: rgba(220, 225, 117, 0.4);
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --info: #1d4ed8;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.15);
-  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.25);
-  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 32px 100px rgba(0, 0, 0, 0.55);
+  /* Hand-drawn Borders & Strokes */
+  --border-subtle: #e5dec9;
+  --border-visible: #1f2937;
+  --border-accent: #f59e0b;
+  --border-sketch-width: 2px;
+  --radius-sketch: 255px 15px 225px 15px/15px 225px 15px 255px;
+  --radius-sketch-sm: 180px 10px 190px 12px/12px 180px 10px 190px;
+  --radius-sketch-btn: 255px 25px 225px 25px/25px 225px 25px 255px;
 
-  /* Radius */
+  /* Tactile Ink & Offset Shadows */
+  --shadow-sm: 2px 2px 0px rgba(31, 41, 55, 0.15);
+  --shadow-md: 3px 3px 0px #1f2937;
+  --shadow-lg: 4px 4px 0px #1f2937;
+  --shadow-xl: 6px 6px 0px #1f2937;
+  --shadow-lift: 0 4px 12px rgba(31, 41, 55, 0.08);
+
+  /* Radius primitives */
   --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-circle: 50%;
   --radius-full: 9999px;
 
-  /* Transitions */
-  --ease-apple: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Tactile Spring Transitions */
+  --ease-apple: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-fast: 150ms;
   --duration-normal: 200ms;
   --duration-slow: 350ms;
@@ -60,24 +77,23 @@
   --z-toast: 400;
 
   /* ==========================================
-     Compatibility Mappings (Variables System)
+     Compatibility Mappings
      ========================================== */
   --bg: var(--bg-primary);
   --bg-2: var(--bg-sidebar);
   --panel: var(--bg-elevated);
-  --panel-strong: rgba(10, 16, 12, 0.94);
+  --panel-strong: var(--bg-elevated);
   --surface: var(--bg-secondary);
   --surface-2: var(--bg-tertiary);
   
   --text: var(--text-primary);
   --muted: var(--text-secondary);
   --faint: var(--text-tertiary);
-  --border: var(--border-subtle);
-  --accent-2: #b0a898;
+  --border: var(--border-visible);
+  --accent-2: #d97706;
   --gradient: var(--accent-gradient);
   --radius: var(--radius-md);
 
-  /* Compatibility Mappings (Index/Glass System) */
   --color-bg-base: var(--bg-primary);
   --color-bg-base-to: var(--bg-sidebar);
   --color-text-primary: var(--text-primary);
@@ -89,116 +105,98 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
 
-  --glass-bg: var(--bg-elevated);
-  --glass-bg-hover: rgba(232, 220, 200, 0.04);
-  --glass-bg-active: rgba(232, 220, 200, 0.06);
-  --glass-border: var(--border-subtle);
-  --glass-border-active: var(--border-accent);
-  --glass-blur: 20px;
-  --glass-blur-heavy: 30px;
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #f4efe4;
+  --glass-bg-active: #ebe3d3;
+  --glass-border: var(--border-visible);
+  --glass-border-active: var(--border-visible);
+  --glass-blur: 0px;
+  --glass-blur-heavy: 0px;
 
   --gradient-accent-1: var(--accent-gradient);
-  --gradient-accent-2: linear-gradient(135deg, #b0a898 0%, #d4849c 100%);
-  --gradient-dark: linear-gradient(180deg, #0a0e08 0%, #0a100c 100%);
+  --gradient-accent-2: linear-gradient(135deg, #fde047 0%, #bbf7d0 100%);
+  --gradient-dark: linear-gradient(180deg, #1f2937 0%, #111827 100%);
 
-  --shadow-glow-cyan: 0 0 15px rgba(140, 160, 80, 0.12);
-  --shadow-glow-purple: 0 0 15px rgba(196, 100, 136, 0.08);
+  --shadow-glow-cyan: 2px 2px 0px #1f2937;
+  --shadow-glow-purple: 2px 2px 0px #1f2937;
   --transition-fast: var(--duration-fast) ease;
   --transition-normal: var(--duration-normal) var(--ease-apple);
   --transition-slow: var(--duration-slow) var(--ease-apple);
 
-  /* Typography Settings */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography Settings - Caveat Primary Handwriting */
+  --font-body: 'Caveat', cursive, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: 'Caveat', cursive, system-ui, sans-serif;
   --font-headings: var(--font-heading);
-  --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font: var(--font-body);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Scrollbar Settings variables for easy customisation */
-  --scrollbar-width: 15px;
-  --scrollbar-thumb-bg: rgba(196, 100, 136, 0.20);
-  --scrollbar-thumb-hover-bg: rgba(196, 100, 136, 0.45);
+  /* Scrollbar Settings - Sketch Pencil Track */
+  --scrollbar-width: 14px;
+  --scrollbar-thumb-bg: #d1c7b7;
+  --scrollbar-thumb-hover-bg: #1f2937;
   --scrollbar-border-size: 2px;
-  --scrollbar-logo-url: url('/nascloud-scrollbar.svg');
-  --scrollbar-logo-active-url: url('/nascloud-scrollbar-active.svg');
-  --scrollbar-logo-size: 11px;
+  --scrollbar-logo-url: none;
+  --scrollbar-logo-active-url: none;
+  --scrollbar-logo-size: 0px;
 }
 
 /* ==========================================
-   Misty Dawn Light Theme
+   Vibrant Dark Theme Variant (Luminous Slate Chalkboard)
    ========================================== */
-[data-theme="light"] {
-  --bg-primary: #eef2ee;
-  --bg-elevated: #f6faf6;
-  --bg-secondary: #dce4dc;
-  --bg-tertiary: #c8d4c8;
-  --bg-sidebar: #e4ece4;
+[data-theme="dark"] {
+  /* Rich Deep Slate Chalkboard Paper */
+  --bg-primary: #0d131f;
+  --bg-elevated: #182234;
+  --bg-secondary: #131b29;
+  --bg-tertiary: #1f2c42;
+  --bg-sidebar: #090e17;
 
-  --text-primary: #1a2018;
-  --text-secondary: #4a5648;
-  --text-tertiary: #7a8a78;
+  /* Crisp White Chalk & Pencil Strokes */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
 
-  --accent: #a04870;
-  --accent-hover: #8a3860;
-  --accent-gradient: linear-gradient(135deg, #8a8070 0%, #a04870 100%);
+  /* Vivid Neon Highlighter & Ink Accents */
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #facc15 100%);
+  --accent-highlight: #fde047;
+  --accent-blue: #60a5fa;
 
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-visible: rgba(0, 0, 0, 0.12);
-  --border-accent: rgba(160, 72, 112, 0.35);
+  /* Stationery & Fluorescent Chalk Accents */
+  --notebook-rule: rgba(147, 197, 253, 0.12);
+  --notebook-margin: rgba(251, 113, 133, 0.75);
+  --sticky-yellow: #fde047;
+  --sticky-green: #4ade80;
+  --sticky-pink: #f472b6;
+  --sticky-blue: #38bdf8;
+  --sticky-text: #0f172a;
+  --tape-color: rgba(255, 255, 255, 0.22);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.10);
-  --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.12);
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #38bdf8;
 
-  --glass-bg-hover: rgba(0, 0, 0, 0.02);
-  --glass-bg-active: rgba(0, 0, 0, 0.04);
+  /* Crisp Hand-drawn Chalk Borders */
+  --border-subtle: #29384e;
+  --border-visible: #f1f5f9;
+  --border-accent: #38bdf8;
 
-  --shadow-glow-cyan: 0 0 15px rgba(100, 120, 60, 0.10);
-  --shadow-glow-purple: 0 0 15px rgba(160, 72, 112, 0.08);
+  /* Tactile Chalk & Deep Offset Shadows */
+  --shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.6);
+  --shadow-md: 3px 3px 0px #020617;
+  --shadow-lg: 4px 4px 0px #020617;
+  --shadow-xl: 6px 6px 0px #020617;
+  --shadow-lift: 0 4px 18px rgba(0, 0, 0, 0.5);
 
-  /* Scrollbar Settings variables for light theme */
-  --scrollbar-thumb-bg: rgba(0, 0, 0, 0.12);
-  --scrollbar-thumb-hover-bg: rgba(160, 72, 112, 0.45);
-  --scrollbar-logo-url: url('/nascloud-scrollbar.svg');
-  --scrollbar-logo-active-url: url('/nascloud-scrollbar-active.svg');
-}
+  --glass-bg: #182234;
+  --glass-bg-hover: #1f2c42;
+  --glass-bg-active: #273752;
+  --glass-border: var(--border-visible);
+  --glass-border-active: var(--border-accent);
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg-primary: #eef2ee;
-    --bg-elevated: #f6faf6;
-    --bg-secondary: #dce4dc;
-    --bg-tertiary: #c8d4c8;
-    --bg-sidebar: #e4ece4;
-
-    --text-primary: #1a2018;
-    --text-secondary: #4a5648;
-    --text-tertiary: #7a8a78;
-
-    --accent: #a04870;
-    --accent-hover: #8a3860;
-    --accent-gradient: linear-gradient(135deg, #8a8070 0%, #a04870 100%);
-
-    --border-subtle: rgba(0, 0, 0, 0.06);
-    --border-visible: rgba(0, 0, 0, 0.12);
-    --border-accent: rgba(160, 72, 112, 0.35);
-
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.10);
-    --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.12);
-
-    --glass-bg-hover: rgba(0, 0, 0, 0.02);
-    --glass-bg-active: rgba(0, 0, 0, 0.04);
-
-    --shadow-glow-cyan: 0 0 15px rgba(100, 120, 60, 0.10);
-    --shadow-glow-purple: 0 0 15px rgba(160, 72, 112, 0.08);
-
-    /* Scrollbar Settings variables for light theme system */
-    --scrollbar-thumb-bg: rgba(0, 0, 0, 0.12);
-    --scrollbar-thumb-hover-bg: rgba(160, 72, 112, 0.45);
-    --scrollbar-logo-url: url('/nascloud-scrollbar.svg');
-    --scrollbar-logo-active-url: url('/nascloud-scrollbar-active.svg');
-  }
+  --scrollbar-thumb-bg: #2d3e58;
+  --scrollbar-thumb-hover-bg: #38bdf8;
 }

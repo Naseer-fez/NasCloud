@@ -18,8 +18,10 @@ import ShareAccess from './pages/ShareAccess/ShareAccess';
 import FileBrowser from './pages/FileBrowser/FileBrowser';
 import Trash from './pages/Trash/Trash';
 import Settings from './pages/Settings/Settings';
+import { useTheme } from './utils/theme';
 
 export default function App() {
+  useTheme();
   return (
     <AuthProvider>
       <ToastProvider>
@@ -35,6 +37,14 @@ export default function App() {
             <Route path="/client-register" element={<ClientRegister />} />
             <Route path="/share/:userid/:filesharing/:time/:token" element={<ShareAccess />} />
             
+            {/* Demo Routes (No Auth Required, Sample Files Preview) */}
+            <Route path="/demo" element={<AppLayout isDemo={true} />}>
+              <Route index element={<FileBrowser isDemo={true} />} />
+              <Route path="folder/:folderId" element={<FileBrowser isDemo={true} />} />
+              <Route path="trash" element={<Trash isDemo={true} />} />
+              <Route path="settings" element={<Settings isDemo={true} />} />
+            </Route>
+
             {/* Protected System Wrapper */}
             <Route element={
               <ProtectedRoute>

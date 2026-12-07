@@ -1,7 +1,8 @@
 @import './styles/variables.css';
+@import './styles/global.css';
 
 /* ==========================================================================
-   NasCloud Premium Apple-Forest Reset & Global Base
+   Paper Reset & Global Base
    ========================================================================== */
 
 * {
@@ -12,7 +13,7 @@
 
 body {
   font-family: var(--font);
-  background-color: transparent;
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
@@ -22,58 +23,7 @@ body {
 }
 
 /* ==========================================================================
-   Apple-Style Minimal Scrollbars using CSS variables
-   ========================================================================== */
-::-webkit-scrollbar {
-  width: var(--scrollbar-width);
-  height: var(--scrollbar-width);
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb-bg);
-  background-image: var(--scrollbar-logo-url);
-  background-repeat: no-repeat;
-  background-position: 50% calc(100% - 5px);
-  background-size: var(--scrollbar-logo-size) var(--scrollbar-logo-size);
-  border-radius: var(--radius-full);
-  border: var(--scrollbar-border-size) solid transparent;
-  background-clip: padding-box;
-  transition: background-color var(--duration-fast) var(--ease-apple), background-image var(--duration-fast) var(--ease-apple);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-thumb-hover-bg);
-  background-image: var(--scrollbar-logo-active-url);
-}
-
-body.is-scrolling ::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb-hover-bg);
-  background-image: var(--scrollbar-logo-active-url);
-}
-
-/* Utility Animations */
-.animate-fade {
-  animation: contentAppear var(--duration-normal) var(--ease-apple) forwards;
-}
-
-.animate-slide-up {
-  animation: contentAppear var(--duration-slow) var(--ease-apple) forwards;
-}
-
-/* Click/Touch Spring Effects */
-.soft-press {
-  transition: transform var(--duration-fast) var(--ease-apple);
-}
-.soft-press:active {
-  transform: scale(0.97);
-}
-
-/* ==========================================================================
-   Dynamic Mesh Gradient Background & Glass Overlay
+   Background & Paper Noise Texture
    ========================================================================== */
 .mesh-background {
   position: fixed;
@@ -83,61 +33,98 @@ body.is-scrolling ::-webkit-scrollbar-thumb {
   height: 100vh;
   z-index: -2;
   overflow: hidden;
-  background: #143547;
+  background-color: var(--bg-primary);
+  /* Subtle graph paper grid */
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(31, 41, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 41, 55, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 55, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
   pointer-events: none;
 }
 
+/* Subtle floating pastel ink stains / watercolor washes */
 .blob {
   position: absolute;
-  filter: blur(120px);
+  filter: blur(80px);
   border-radius: 50%;
-  animation: float 20s infinite ease-in-out alternate;
-  opacity: 0.8;
+  animation: float 25s infinite ease-in-out alternate;
+  opacity: 0.25;
   pointer-events: none;
 }
 
 .blob-1 {
   top: -10%;
-  left: -10%;
-  width: 60vw;
-  height: 60vw;
-  background: #739d73; /* soft green */
+  left: -5%;
+  width: 45vw;
+  height: 45vw;
+  background: #fde047; /* highlighter yellow wash */
   animation-delay: 0s;
 }
 
 .blob-2 {
-  bottom: -20%;
-  right: -10%;
-  width: 70vw;
-  height: 70vw;
-  background: #2b617b; /* deep blue/teal */
-  animation-delay: -5s;
+  bottom: -15%;
+  right: -5%;
+  width: 50vw;
+  height: 50vw;
+  background: #bbf7d0; /* mint sketch green wash */
+  animation-delay: -6s;
 }
 
 .blob-3 {
-  top: 40%;
-  left: 20%;
-  width: 50vw;
-  height: 50vw;
-  background: #478ba1; /* light blue */
-  animation-delay: -10s;
+  top: 35%;
+  left: 30%;
+  width: 35vw;
+  height: 35vw;
+  background: #bae6fd; /* sky blue doodle wash */
+  animation-delay: -12s;
 }
 
 .blob-4 {
-  top: -20%;
-  right: 10%;
-  width: 40vw;
-  height: 40vw;
-  background: #c3d286; /* pale yellow/green top right */
-  animation-delay: -15s;
-  opacity: 0.4;
+  top: -15%;
+  right: 15%;
+  width: 30vw;
+  height: 30vw;
+  background: #fbcfe8; /* pastel rose wash */
+  animation-delay: -18s;
+  opacity: 0.2;
+}
+
+/* Vibrant Dark Mode Chalkboard Grid & Luminous Ambient Glows */
+[data-theme="dark"] .mesh-background {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px),
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+}
+
+[data-theme="dark"] .blob-1 {
+  background: #0284c7;
+  opacity: 0.26;
+}
+
+[data-theme="dark"] .blob-2 {
+  background: #059669;
+  opacity: 0.22;
+}
+
+[data-theme="dark"] .blob-3 {
+  background: #7c3aed;
+  opacity: 0.24;
+}
+
+[data-theme="dark"] .blob-4 {
+  background: #db2777;
+  opacity: 0.22;
 }
 
 @keyframes float {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(5%, 10%) scale(1.1); }
-  66% { transform: translate(-5%, 5%) scale(0.9); }
-  100% { transform: translate(2%, -10%) scale(1); }
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(3%, 6%) scale(1.05) rotate(2deg); }
+  66% { transform: translate(-3%, 3%) scale(0.95) rotate(-2deg); }
+  100% { transform: translate(1%, -4%) scale(1) rotate(1deg); }
 }
 
 .glass-overlay {
@@ -147,8 +134,35 @@ body.is-scrolling ::-webkit-scrollbar-thumb {
   width: 100vw;
   height: 100vh;
   z-index: -1;
-  backdrop-filter: blur(30px);
-  background: rgba(255, 255, 255, 0.02);
+  /* Paper grain overlay */
+  background: radial-gradient(circle, transparent 20%, rgba(250, 247, 240, 0.5) 100%);
   pointer-events: none;
 }
 
+/* Animations */
+@keyframes contentAppear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: contentAppear var(--duration-normal) var(--ease-apple) forwards;
+}
+
+.animate-slide-up {
+  animation: contentAppear var(--duration-slow) var(--ease-spring) forwards;
+}
+
+/* Soft tactile press */
+.soft-press {
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+.soft-press:active {
+  transform: scale(0.97) translateY(1px);
+}
