@@ -13,9 +13,13 @@ import {
   FileText,
   Lock,
   Layers,
-  Database
+  Database,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { DOWNLOAD_ZIP_URL, GITHUB_URL } from '../../config';
+import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../utils/theme';
 import NasCloudLogo from '../../components/common/NasCloudLogo';
 import styles from './Home.module.css';
 
@@ -24,6 +28,8 @@ import fileBrowserPreview from '../../assets/file_browser_preview.png';
 import setupWizardPreview from '../../assets/setup_wizard_preview.png';
 
 export default function Home() {
+  const { theme, toggleTheme } = useTheme();
+  const { isAuthenticated } = useAuth();
   const isDirectDownload = DOWNLOAD_ZIP_URL.endsWith('.zip') || DOWNLOAD_ZIP_URL.endsWith('.exe');
 
   const handleScroll = (id) => {
@@ -53,8 +59,48 @@ export default function Home() {
           </button>
         </div>
         <div className={styles.navActions}>
-          <Link to="/login" className={styles.loginBtn}>
-            Sign In
+          <Link
+            to="/demo"
+            style={{
+              textDecoration: 'none',
+              background: 'var(--sticky-yellow)',
+              border: '1.5px solid var(--border-visible)',
+              padding: '6px 14px',
+              borderRadius: 'var(--radius-sketch-btn)',
+              color: 'var(--sticky-text, #1f2937)',
+              fontWeight: 700,
+              fontFamily: 'var(--font-heading)',
+              fontSize: '1.15rem',
+              boxShadow: '2px 2px 0px var(--border-visible)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <span>🎨 See Demo</span>
+          </Link>
+          <button
+            onClick={toggleTheme}
+            style={{
+              background: 'var(--bg-elevated)',
+              border: '1.5px solid var(--border-visible)',
+              padding: '6px 12px',
+              borderRadius: 'var(--radius-sketch-btn)',
+              color: 'var(--text-primary)',
+              cursor: 'pointer',
+              boxShadow: '2px 2px 0px var(--border-visible)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transform: 'rotate(0.5deg)'
+            }}
+            title={theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'}
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <Link to={isAuthenticated ? "/" : "/login"} className={styles.loginBtn}>
+            {isAuthenticated ? "Go to Drive" : "Sign In"}
           </Link>
           <a 
             href={DOWNLOAD_ZIP_URL}
@@ -89,6 +135,28 @@ export default function Home() {
           </p>
           
           <div className={styles.heroActions}>
+            <Link
+              to="/demo"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                textDecoration: 'none',
+                background: 'var(--sticky-yellow)',
+                border: '2px solid var(--border-visible)',
+                padding: '12px 24px',
+                borderRadius: 'var(--radius-sketch-btn)',
+                color: 'var(--sticky-text, #1f2937)',
+                fontWeight: 700,
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.25rem',
+                boxShadow: '3px 3px 0px var(--border-visible)',
+                cursor: 'pointer'
+              }}
+            >
+              <span>🎨 See Demo</span>
+              <ArrowRight size={18} />
+            </Link>
             <a 
               href={DOWNLOAD_ZIP_URL}
               download={isDirectDownload ? "NasCloud.zip" : undefined}
@@ -251,7 +319,7 @@ export default function Home() {
               <NasCloudLogo size={18} className={styles.previewIcon} />
               <h4>Fluid File Storage Web UI</h4>
             </div>
-            <p>The sleek, glassmorphic client interface features instant search, visual folder structures, drag uploads, and detailed storage breakdown.</p>
+            <p>The responsive, private cloud interface features instant search, visual folder structures, drag uploads, and detailed storage breakdown.</p>
           </div>
         </div>
       </section>
@@ -277,7 +345,9 @@ export default function Home() {
               Download
             </a>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>GitHub</a>
-            <Link to="/login" className={styles.footerLink}>Sign In</Link>
+            <Link to={isAuthenticated ? "/" : "/login"} className={styles.footerLink}>
+              {isAuthenticated ? "Go to Drive" : "Sign In"}
+            </Link>
           </div>
         </div>
         <div className={styles.footerBottom}>
