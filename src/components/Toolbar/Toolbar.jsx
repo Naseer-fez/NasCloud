@@ -9,12 +9,15 @@ import {
   List,
   LogOut,
   Menu,
+  Moon,
   RefreshCw,
   Search,
   Settings,
+  Sun,
   UploadCloud,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../utils/theme';
 import SearchDropdown from '../SearchDropdown/SearchDropdown';
 import styles from './Toolbar.module.css';
 
@@ -32,9 +35,11 @@ export default function Toolbar({
   summary,
 }) {
   const { userid, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const outletContext = useOutletContext();
   const isMobile = outletContext?.isMobile;
+  const isDemo = outletContext?.isDemo;
   const handleToggleSidebar = outletContext?.handleToggleSidebar;
 
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -73,7 +78,8 @@ export default function Toolbar({
   }, [currentPath]);
 
   const handleBreadcrumbClick = (path) => {
-    navigate(path ? `/folder/${encodeURIComponent(path)}` : '/');
+    const basePath = isDemo ? '/demo' : '';
+    navigate(path ? `${basePath}/folder/${encodeURIComponent(path)}` : (basePath || '/'));
   };
 
   const triggerFilesUpload = () => {
@@ -133,7 +139,7 @@ export default function Toolbar({
           searchQuery={searchValue}
           isVisible={searchFocused}
           onClose={() => setSearchFocused(false)}
-          onNavigate={(targetPath) => navigate(targetPath ? `/folder/${targetPath}` : '/')}
+          onNavigate={(targetPath) => navigate(targetPath ? `${isDemo ? '/demo' : ''}/folder/${targetPath}` : (isDemo ? '/demo' : '/'))}
         />
       </div>
 
@@ -190,23 +196,36 @@ export default function Toolbar({
           </button>
         </div>
 
+        <button
+          className={styles.themeToggleBtn}
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'}
+          aria-label="Toggle theme"
+        >
+          {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+        </button>
+
         <div className={styles.dropdownWrapper} ref={profileDropdownRef}>
           <button
             className={styles.avatar}
             onClick={() => setProfileOpen((prev) => !prev)}
             title="Account"
           >
-            {userid === null || userid === undefined ? 'U' : String(userid)[0]?.toUpperCase()}
+            {isDemo ? '🎨' : (userid === null || userid === undefined ? 'U' : String(userid)[0]?.toUpperCase())}
           </button>
           {profileOpen && (
             <div className={`${styles.menuDropdown} ${styles.rightDropdown}`}>
-              <button className={styles.dropdownItem} onClick={() => { setProfileOpen(false); navigate('/settings'); }}>
+              <button className={styles.dropdownItem} onClick={toggleTheme}>
+                {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+                <span>{theme === 'dark' ? 'Light Theme' : 'Dark Theme'}</span>
+              </button>
+              <button className={styles.dropdownItem} onClick={() => { setProfileOpen(false); navigate(isDemo ? '/demo/settings' : '/settings'); }}>
                 <Settings size={16} aria-hidden="true" />
                 <span>Account Settings</span>
               </button>
-              <button className={`${styles.dropdownItem} ${styles.dangerItem}`} onClick={() => { setProfileOpen(false); logout(); }}>
+              <button className={`${styles.dropdownItem} ${styles.dangerItem}`} onClick={() => { setProfileOpen(false); if (isDemo) navigate('/home'); else logout(); }}>
                 <LogOut size={16} aria-hidden="true" />
-                <span>Sign Out</span>
+                <span>{isDemo ? 'Exit Demo' : 'Sign Out'}</span>
               </button>
             </div>
           )}

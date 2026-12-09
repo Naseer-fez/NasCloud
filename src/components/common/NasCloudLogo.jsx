@@ -1,10 +1,10 @@
 import React from 'react';
 
-export default function NasCloudLogo({ size = 28, className, style, usePinkGradient = false, cColor = 'currentColor' }) {
+export default function NasCloudLogo({ size = 28, className, style }) {
   return (
     <svg 
       xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 512 512" 
+      viewBox="0 0 100 100" 
       width={size} 
       height={size} 
       className={className}
@@ -12,62 +12,59 @@ export default function NasCloudLogo({ size = 28, className, style, usePinkGradi
         display: 'inline-block', 
         verticalAlign: 'middle',
         overflow: 'visible',
+        filter: 'drop-shadow(2px 2px 0px rgba(31, 41, 55, 0.25))',
         ...style 
       }}
     >
-      <defs>
-        {/* Glow effect for the N chevron */}
-        <filter id="nGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
-          <feColorMatrix in="blur" type="matrix"
-            values="0 0 0 0 0.66
-                    0 0 0 0 0.85
-                    0 0 0 0 0.31
-                    0 0 0 0 0.5 0" result="coloredBlur"/>
-          <feMerge>
-            <feMergeNode in="coloredBlur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-
-        {/* Pink Gradient for the C Arc */}
-        <linearGradient id="cPinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f472b6" />
-          <stop offset="50%" stopColor="#ec4899" />
-          <stop offset="100%" stopColor="#f43f5e" />
-        </linearGradient>
-
-        {/* Glow effect for the C arc when pink gradient is used */}
-        <filter id="cGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
-          <feColorMatrix in="blur" type="matrix"
-            values="0 0 0 0 0.93
-                    0 0 0 0 0.28
-                    0 0 0 0 0.60
-                    0 0 0 0 0.45 0" result="coloredBlur"/>
-          <feMerge>
-            <feMergeNode in="coloredBlur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
+      {/* Hand-drawn sketched cloud fill & contour */}
+      <path
+        d="M 28 65 
+           C 18 64, 12 56, 15 45 
+           C 17 35, 27 32, 34 35 
+           C 38 23, 52 18, 64 24 
+           C 74 19, 86 28, 84 41 
+           C 92 46, 92 58, 83 65 
+           C 75 67, 28 67, 28 65 Z"
+        fill="#fef08a"
+        stroke="#1f2937"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       
-      {/* N Chevron - Bright Lime Green with Glow */}
-      <polyline points="65,400 170,130 280,400 330,100"
-                fill="none"
-                stroke="#A8D84E"
-                strokeWidth="64"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                filter="url(#nGlow)"/>
-                
-      {/* C Arc */}
-      <path d="M 415,145 A 148,148 0 1,0 415,395"
-            fill="none"
-            stroke={usePinkGradient ? "url(#cPinkGradient)" : cColor}
-            strokeWidth="64"
-            strokeLinecap="round"
-            filter={usePinkGradient ? "url(#cGlow)" : undefined}/>
+      {/* Secondary jittered pencil sketch stroke */}
+      <path
+        d="M 27 63 
+           C 19 63, 14 55, 16 46 
+           C 18 37, 26 34, 33 36 
+           C 39 25, 51 20, 63 25 
+           C 73 21, 84 29, 82 40 
+           C 90 45, 90 56, 82 63"
+        fill="none"
+        stroke="#1f2937"
+        strokeWidth="1.5"
+        strokeDasharray="2 2"
+        opacity="0.45"
+        strokeLinecap="round"
+      />
+
+      {/* Sketched 'N' lightning/hand-drawn monogram inside */}
+      <path
+        d="M 36 55 L 43 38 L 56 56 L 63 39"
+        fill="none"
+        stroke="#1f2937"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Playful mini 4-pointed sparkle / star doodle */}
+      <path
+        d="M 76 22 Q 78 26 82 26 Q 78 26 76 30 Q 74 26 70 26 Q 74 26 76 22 Z"
+        fill="#ef4444"
+        stroke="#1f2937"
+        strokeWidth="1.2"
+      />
     </svg>
   );
 }

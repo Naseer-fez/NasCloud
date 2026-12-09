@@ -1,30 +1,33 @@
 .panel {
-  width: min(360px, calc(100vw - 32px));
+  width: min(380px, calc(100vw - 32px));
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: var(--z-sidebar);
   overflow: hidden;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  animation: modalPresent var(--duration-normal) var(--ease-apple) forwards;
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  box-shadow: 4px 4px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  animation: modalPresent var(--duration-normal) var(--ease-spring) forwards;
 }
 
 .header {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10px 0 14px;
+  padding: 0 12px 0 16px;
   border: 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 2px dashed var(--border-visible);
   border-radius: 0;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.01);
+  color: var(--sticky-text, #1f2937);
+  background: var(--sticky-yellow);
   gap: 8px;
+  box-shadow: none;
+  transform: none;
 }
 
 .headerToggle {
@@ -33,11 +36,11 @@
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  min-height: 44px;
+  min-height: 48px;
 }
 
 .headerToggle:hover {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .dismissBtn {
@@ -45,25 +48,29 @@
   height: 28px;
   flex-shrink: 0;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  background: transparent;
+  border: 1.5px solid var(--border-visible);
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  box-shadow: 1px 1px 0px var(--border-visible);
+  transform: none;
+  transition: transform var(--duration-fast);
 }
 
 .dismissBtn:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+  background: #fca5a5;
+  color: #991b1b;
 }
 
 .title {
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .list {
@@ -71,14 +78,18 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg-elevated);
 }
 
 .item {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 8px;
 }
 
 .meta,
@@ -93,7 +104,8 @@
   min-width: 0;
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -104,20 +116,23 @@
   height: 24px;
   flex-shrink: 0;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  background: transparent;
+  border: 1px solid var(--border-visible);
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: none;
+  transform: none;
   transition: all var(--duration-fast);
 }
 
 .cancelBtn:hover {
-  color: var(--danger);
-  background: rgba(255, 69, 58, 0.1);
+  color: #991b1b;
+  background: #fca5a5;
+  transform: scale(1.1);
 }
 
 .successIcon {
@@ -129,16 +144,18 @@
 }
 
 .progressBar {
-  height: 4px;
+  height: 8px;
   overflow: hidden;
-  border-radius: var(--radius-full);
+  border-radius: 6px;
+  border: 1.5px solid var(--border-visible);
   background: var(--bg-secondary);
 }
 
 .progressFill {
   height: 100%;
-  border-radius: inherit;
-  background: var(--accent-gradient);
+  border-radius: 4px;
+  background: var(--sticky-green);
+  border-right: 1px solid var(--border-visible);
   transition: width var(--transition-fast);
 }
 
@@ -148,7 +165,8 @@
 
 .info {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
   font-weight: 600;
   text-transform: capitalize;
 }

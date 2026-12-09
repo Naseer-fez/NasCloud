@@ -2,9 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { getStructure, moveFile } from '../../api/endpoints';
+import { getDemoTree } from '../../utils/demoData';
 import styles from './MoveModal.module.css';
 
-export default function MoveModal({ isOpen, onClose, item, items = [], onSuccess }) {
+export default function MoveModal({ isOpen, onClose, item, items = [], onSuccess, isDemo = false }) {
   const { userid } = useAuth();
   const { addToast } = useToast();
   const [folders, setFolders] = useState([]);
@@ -33,6 +34,12 @@ export default function MoveModal({ isOpen, onClose, item, items = [], onSuccess
     setLoading(true);
     setError('');
     setSelectedPath('');
+    if (isDemo) {
+      const tree = extractFolders(getDemoTree());
+      setFolders(tree);
+      setLoading(false);
+      return;
+    }
     try {
       const data = await getStructure(userid);
       const tree = extractFolders(data);
@@ -55,6 +62,12 @@ export default function MoveModal({ isOpen, onClose, item, items = [], onSuccess
   };
 
   const handleMove = async () => {
+    if (isDemo) {
+      addToast(`Moved ${itemList.length} item(s) successfully.`, 'success');
+      onSuccess?.();
+      onClose();
+      return;
+    }
     setMoving(true);
     setError('');
     try {

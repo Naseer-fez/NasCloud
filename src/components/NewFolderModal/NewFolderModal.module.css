@@ -6,32 +6,50 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  animation: fadeIn var(--duration-fast) var(--ease-apple) forwards;
+  background: rgba(31, 41, 55, 0.45);
+  backdrop-filter: blur(2px);
+  animation: fadeIn var(--duration-fast) ease forwards;
 }
 
 .modal {
+  position: relative;
   width: min(440px, 100%);
-  padding: 24px;
+  padding: 28px 24px 24px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch);
   box-shadow: var(--shadow-xl);
-  animation: modalPresent var(--duration-normal) var(--ease-apple) forwards;
+  transform: rotate(-0.5deg);
+  animation: modalPresent var(--duration-normal) var(--ease-spring) forwards;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 80px;
+  height: 24px;
+  background: var(--tape-color);
+  border-left: 2px dashed rgba(31, 41, 55, 0.25);
+  border-right: 2px dashed rgba(31, 41, 55, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
 }
 
 .iconWrap {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 16px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
   color: var(--text-primary);
-  background: rgba(81, 105, 100, 0.15);
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-md);
+  background: var(--sticky-yellow);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-2deg);
 }
 
 .heading {
@@ -43,9 +61,10 @@
 .eyebrow {
   max-width: 100%;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -55,42 +74,46 @@
 .heading h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 20px;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .label {
   display: block;
   margin-bottom: 6px;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .input {
   width: 100%;
-  height: 38px;
-  padding: 0 12px;
+  height: 42px;
+  padding: 0 14px;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
   outline: none;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  box-shadow: 2px 2px 0px rgba(31, 41, 55, 0.1);
   transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .input:focus {
   background: var(--bg-elevated);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(81, 105, 100, 0.15);
+  border-color: var(--border-visible);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
 .error {
   margin-top: 8px;
   color: var(--danger);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
   line-height: 1.4;
 }
 
@@ -98,67 +121,71 @@
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 24px;
-}
-
-.btnCancel,
-.btnSubmit {
-  min-width: 100px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: var(--radius-md);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--duration-fast);
+  margin-top: 20px;
 }
 
 .btnCancel {
-  color: var(--text-secondary);
-  background: transparent;
-  border: 1px solid var(--border-subtle);
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-sketch-btn);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(0.4deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .btnCancel:hover {
-  color: var(--text-primary);
   background: var(--bg-secondary);
-}
-
-.btnCancel:active {
-  transform: scale(0.97);
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
 .btnSubmit {
-  color: #FFFFFF;
-  background: var(--accent-gradient);
-  border: 0;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-sketch-btn);
+  background: var(--sticky-yellow);
+  border: 2px solid var(--border-visible);
+  color: var(--sticky-text, #1f2937);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
-.btnSubmit:hover {
-  opacity: 0.9;
+.btnSubmit:hover:not(:disabled) {
+  background: #fde047;
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
-.btnSubmit:active {
-  transform: scale(0.97);
-}
-
-@media (max-width: 520px) {
-  .modal {
-    padding: 20px;
-  }
-
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .btnCancel,
-  .btnSubmit {
-    width: 100%;
-  }
+.btnSubmit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes modalPresent {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(-0.5deg);
+  }
 }

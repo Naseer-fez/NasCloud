@@ -1,13 +1,13 @@
 .toolbar {
-  min-height: 70px;
+  min-height: 72px;
   display: grid;
   grid-template-columns: minmax(180px, 1fr) minmax(240px, 380px) auto;
   align-items: center;
   gap: 16px;
   padding: 12px 24px;
   background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: background-color var(--duration-normal) var(--ease-apple);
+  border-bottom: 2px solid var(--border-visible);
+  box-shadow: 0 2px 0px rgba(31, 41, 55, 0.06);
 }
 
 .pathGroup {
@@ -29,12 +29,14 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
   background: var(--bg-secondary);
   color: var(--text-primary);
   cursor: pointer;
+  box-shadow: 2px 2px 0px var(--border-visible);
   flex-shrink: 0;
+  transform: rotate(-1deg);
 }
 
 @media (max-width: 768px) {
@@ -50,54 +52,67 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   overflow: hidden;
 }
 
 .crumb {
   max-width: 150px;
-  min-height: 28px;
+  min-height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
   overflow: hidden;
-  border: 0;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sketch-sm);
   background: transparent;
+  box-shadow: none;
+  transform: none;
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--duration-fast);
+  padding: 2px 6px;
+  transition: color var(--duration-fast), background var(--duration-fast);
 }
 
 .crumb:hover {
-  color: var(--accent);
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border-color: var(--border-visible);
+  box-shadow: 1px 1px 0px var(--border-visible);
 }
 
 .crumbActive {
   color: var(--text-primary);
+  background: var(--sticky-yellow);
+  border: 1.5px solid var(--border-visible);
+  box-shadow: 1.5px 1.5px 0px var(--border-visible);
   cursor: default;
+  transform: rotate(-0.5deg);
 }
 
 .crumbActive:hover {
   color: var(--text-primary);
-}
-
-.separator,
-.pathMeta {
-  color: var(--text-tertiary);
+  background: var(--sticky-yellow);
 }
 
 .separator {
-  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .pathMeta {
   display: block;
   margin-top: 1px;
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-tertiary);
 }
 
 .searchWrapper {
@@ -106,25 +121,28 @@
 }
 
 .searchBar {
-  height: 38px;
+  height: 42px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-0.3deg);
   transition: 
     border-color var(--duration-fast) var(--ease-apple),
     box-shadow var(--duration-fast) var(--ease-apple),
-    background var(--duration-fast) var(--ease-apple);
+    transform var(--duration-fast) var(--ease-apple);
 }
 
 .searchBar:focus-within {
+  transform: scale(1.01) rotate(0deg);
+  box-shadow: 3px 3px 0px var(--border-visible);
+  border-color: var(--border-visible);
   background: var(--bg-elevated);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(81, 105, 100, 0.15);
 }
 
 .searchInput {
@@ -133,12 +151,15 @@
   color: var(--text-primary);
   background: transparent;
   border: 0;
+  box-shadow: none;
   outline: 0;
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
 }
 
 .searchInput::placeholder {
   color: var(--text-tertiary);
+  font-style: italic;
 }
 
 .actions {
@@ -150,48 +171,54 @@
 
 .btnPrimary,
 .btnSecondary {
-  height: 38px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: var(--radius-md);
-  padding: 0 14px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: var(--radius-sketch-btn);
+  padding: 0 16px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+  border: 2px solid var(--border-visible);
+  box-shadow: 2px 2px 0px var(--border-visible);
   transition: 
     background var(--duration-fast) var(--ease-apple),
-    border-color var(--duration-fast) var(--ease-apple),
-    opacity var(--duration-fast) var(--ease-apple),
-    transform var(--duration-fast) var(--ease-apple);
+    transform var(--duration-fast) var(--ease-spring),
+    box-shadow var(--duration-fast) var(--ease-apple);
 }
 
 .btnPrimary {
-  color: #FFFFFF;
-  border: 0;
-  background: var(--accent-gradient);
+  color: var(--sticky-text, #1f2937);
+  background: var(--sticky-yellow);
+  transform: rotate(-0.5deg);
 }
 
 .btnPrimary:hover {
-  opacity: 0.9;
-}
-
-.btnPrimary:active,
-.btnSecondary:active {
-  transform: scale(0.97); /* Soft press */
+  background: #fde047;
+  transform: scale(1.03) rotate(-0.2deg) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
 .btnSecondary {
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-secondary);
+  background: var(--bg-elevated);
+  transform: rotate(0.4deg);
 }
 
 .btnSecondary:hover {
-  background: var(--bg-tertiary);
-  border-color: var(--border-visible);
+  background: var(--bg-secondary);
+  transform: scale(1.03) rotate(0.1deg) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
+}
+
+.btnPrimary:active,
+.btnSecondary:active {
+  transform: scale(0.97) translateY(2px);
+  box-shadow: 1px 1px 0px var(--border-visible);
 }
 
 .dropdownWrapper {
@@ -199,17 +226,18 @@
 }
 
 .menuDropdown {
-  min-width: 184px;
+  min-width: 190px;
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   z-index: var(--z-dropdown);
-  padding: 4px;
+  padding: 6px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  animation: contentAppear var(--duration-fast) var(--ease-apple) forwards;
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  box-shadow: 4px 4px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  animation: contentAppear var(--duration-fast) var(--ease-spring) forwards;
 }
 
 .rightDropdown {
@@ -219,26 +247,31 @@
 
 .dropdownItem {
   width: 100%;
-  min-height: 34px;
+  min-height: 36px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: var(--radius-xs);
-  color: var(--text-secondary);
+  gap: 10px;
+  padding: 4px 10px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sketch-sm);
+  color: var(--text-primary);
   background: transparent;
-  font-size: 13px;
-  font-weight: 500;
+  box-shadow: none;
+  transform: none;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: background var(--duration-fast), color var(--duration-fast);
+  transition: background var(--duration-fast), border-color var(--duration-fast);
 }
 
 .dropdownItem:hover {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  background: var(--sticky-yellow);
+  border-color: var(--border-visible);
+  box-shadow: 1px 1px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
 }
 
 .dangerItem {
@@ -246,17 +279,20 @@
 }
 
 .dangerItem:hover {
-  background: rgba(255, 69, 58, 0.1) !important;
+  background: var(--sticky-pink) !important;
+  border-color: var(--danger) !important;
+  color: #991b1b !important;
 }
 
 .viewSegment {
-  height: 38px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
-  padding: 2px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  padding: 3px;
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-btn);
   background: var(--bg-secondary);
+  box-shadow: 2px 2px 0px var(--border-visible);
 }
 
 .viewSegment button {
@@ -265,32 +301,68 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sketch-sm);
   color: var(--text-secondary);
   background: transparent;
+  box-shadow: none;
+  transform: none;
   padding: 0;
 }
 
 .viewSegment button:hover {
   color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .viewSegment .segmentActive {
   color: var(--text-primary);
   background: var(--bg-elevated);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--border-visible);
+  box-shadow: 1.5px 1.5px 0px var(--border-visible);
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-circle);
-  color: #FFFFFF;
-  background: var(--accent);
+  border: 2px solid var(--border-visible);
+  border-radius: 50%;
+  color: var(--sticky-text, #1f2937);
+  background: var(--sticky-yellow);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
   font-weight: 700;
+  transform: rotate(1deg);
+}
+
+.themeToggleBtn {
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  color: var(--text-primary);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  cursor: pointer;
+  transform: rotate(-0.5deg);
+  transition: transform var(--duration-fast) var(--ease-spring), background var(--duration-fast);
+}
+
+.themeToggleBtn:hover {
+  background: var(--bg-secondary);
+  transform: scale(1.05) rotate(1deg) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
+}
+
+.avatar:hover {
+  background: #fde047;
+  transform: scale(1.08) rotate(3deg);
 }
 
 .hiddenInput {

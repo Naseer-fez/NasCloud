@@ -2,29 +2,28 @@
   position: fixed;
   bottom: 24px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) rotate(-0.5deg);
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 18px;
-  background: var(--bg-elevated, rgba(20, 24, 33, 0.85));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-visible, rgba(255, 255, 255, 0.12));
-  border-radius: var(--radius-full, 9999px);
-  box-shadow: var(--shadow-lg, 0 10px 30px rgba(0, 0, 0, 0.35));
+  padding: 10px 20px;
+  background: var(--sticky-yellow);
+  color: var(--sticky-text, #1f2937);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-btn);
+  box-shadow: 4px 4px 0px var(--border-visible);
   z-index: 1000;
-  animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideUp 0.25s var(--ease-spring);
 }
 
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translate(-50%, 20px);
+    transform: translate(-50%, 25px) rotate(-2deg);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, 0) rotate(-0.5deg);
   }
 }
 
@@ -32,75 +31,91 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-right: 12px;
-  border-right: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-  color: var(--text-primary, #fff);
-  font-size: 13px;
-  font-weight: 600;
+  padding-right: 14px;
+  border-right: 2px dashed var(--border-visible);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .countBadge {
-  background: var(--accent, #3b82f6);
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 12px;
+  background: var(--border-visible);
+  color: var(--bg-primary);
+  padding: 2px 10px;
+  border-radius: var(--radius-sketch-sm);
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
 .actionGroup {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .actionBtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md, 8px);
-  color: var(--text-secondary, #94a3b8);
-  font-size: 13px;
-  font-weight: 500;
+  padding: 6px 14px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-0.4deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .actionBtn:hover:not(:disabled) {
-  color: var(--text-primary, #ffffff);
-  background: var(--bg-secondary, rgba(255, 255, 255, 0.08));
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
 .actionBtn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+  box-shadow: none;
+}
+
+.dangerBtn {
+  color: #991b1b;
+  border-color: #991b1b;
 }
 
 .dangerBtn:hover:not(:disabled) {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.12);
+  color: #ffffff;
+  background: #ef4444;
+  border-color: var(--border-visible);
 }
 
 .closeBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-left: 4px;
+  width: 30px;
+  height: 30px;
+  margin-left: 6px;
   padding: 0;
   background: transparent;
-  border: 0;
+  border: 1.5px solid var(--border-visible);
   border-radius: 50%;
-  color: var(--text-tertiary, #64748b);
+  color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  box-shadow: 1px 1px 0px var(--border-visible);
+  transform: none;
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .closeBtn:hover {
-  color: var(--text-primary, #ffffff);
-  background: var(--bg-secondary, rgba(255, 255, 255, 0.1));
+  background: #fca5a5;
+  color: #991b1b;
+  transform: scale(1.1) rotate(5deg);
 }

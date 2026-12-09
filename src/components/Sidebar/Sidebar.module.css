@@ -9,8 +9,28 @@
   flex-shrink: 0;
   overflow: hidden;
   background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-subtle);
-  transition: width var(--transition-normal), transform var(--transition-normal), background-color var(--duration-normal) var(--ease-apple);
+  border-right: 2px solid var(--border-visible);
+  box-shadow: 2px 0px 0px rgba(31, 41, 55, 0.08);
+  transition: width var(--transition-normal), transform var(--transition-normal);
+}
+
+/* Notebook Binder Ring Hole Punches on the edge */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-visible);
+  box-shadow: 
+    inset 1px 1px 2px rgba(0, 0, 0, 0.2),
+    0 160px 0 0 var(--bg-primary),
+    0 320px 0 0 var(--bg-primary);
+  pointer-events: none;
+  z-index: 10;
 }
 
 .collapsed {
@@ -29,7 +49,7 @@
 
   .collapsed {
     transform: translateX(-100%);
-    width: 272px; /* keep full width when sliding out */
+    width: 272px;
   }
 }
 
@@ -40,7 +60,8 @@
   justify-content: space-between;
   gap: 10px;
   padding: 0 20px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 2px dashed var(--border-subtle);
+  background: var(--bg-sidebar);
 }
 
 .logo {
@@ -48,17 +69,26 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 10px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+}
+
+.logo:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: scale(1.03);
 }
 
 .logoText {
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 16px;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -66,20 +96,21 @@
 }
 
 .toggleBtn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   padding: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
-  transition: background var(--duration-fast), border-color var(--duration-fast);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(1deg);
 }
 
 .toggleBtn:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
+  background: var(--sticky-yellow);
+  transform: scale(1.05) rotate(2deg);
 }
 
 .nav {
@@ -90,61 +121,76 @@
 
 .sectionTitle {
   padding: 12px 20px 6px;
-  color: var(--text-tertiary);
-  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 1rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  border-bottom: 1px dotted var(--border-subtle);
+  margin-bottom: 8px;
 }
 
 .treeContainer {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .treeItem {
-  min-height: 36px;
+  min-height: 38px;
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 10px;
-  padding: 0 10px;
-  border-radius: var(--radius-sm);
+  gap: 10px;
+  margin: 0 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sketch-btn);
+  border: 2px solid transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
   user-select: none;
   transition: 
     background var(--duration-fast) var(--ease-apple),
     color var(--duration-fast) var(--ease-apple),
-    transform var(--duration-fast) var(--ease-apple);
+    transform var(--duration-fast) var(--ease-spring);
 }
 
 .treeItem:hover {
   color: var(--text-primary);
   background: var(--bg-secondary);
+  border-color: var(--border-visible);
+  transform: translateX(3px) rotate(-0.5deg);
+  box-shadow: 2px 2px 0px var(--border-visible);
 }
 
 .treeItem:active {
-  transform: scale(0.97); /* Jelly button click movement */
+  transform: scale(0.97);
 }
 
 .treeItem.active {
-  color: var(--text-primary);
-  background: rgba(81, 105, 100, 0.15); /* Accent-tinted filled active state */
-  font-weight: 600;
+  color: var(--sticky-text, #1f2937);
+  background: var(--sticky-yellow);
+  border: 2px solid var(--border-visible);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  font-weight: 700;
+  transform: rotate(-0.5deg);
+}
+
+.treeItem.active .treeItemIcon,
+.treeItem.active .treeItemLabel {
+  color: var(--sticky-text, #1f2937);
 }
 
 .treeItemIcon {
   flex-shrink: 0;
-  color: var(--text-secondary);
-  transition: color var(--duration-fast);
+  color: var(--text-primary);
 }
 
 .treeItem.active .treeItemIcon {
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .treeItemLabel {
@@ -157,8 +203,8 @@
 
 .chevron,
 .chevronSpacer {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 
@@ -168,14 +214,18 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-xs);
-  color: var(--text-tertiary);
   background: transparent;
-  transition: color var(--duration-fast);
+  box-shadow: none;
+  transform: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
 }
 
 .chevron:hover {
-  color: var(--text-secondary);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  transform: scale(1.15);
 }
 
 .chevron svg {
@@ -189,67 +239,83 @@
 .treeChildren {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding-left: 12px;
+  gap: 4px;
+  padding-left: 14px;
 }
 
 .treeEmpty {
-  min-height: 32px;
+  min-height: 36px;
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 10px;
-  padding: 0 10px;
+  gap: 10px;
+  margin: 0 12px;
+  padding: 0 12px;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
 }
 
 .divider {
-  height: 1px;
-  margin: 12px 16px;
-  background: var(--border-subtle);
+  height: 2px;
+  margin: 14px 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-subtle),
+    var(--border-subtle) 6px,
+    transparent 6px,
+    transparent 12px
+  );
 }
 
 .storageCard {
-  padding: 16px;
-  border-top: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.01);
+  padding: 16px 18px;
+  margin: 12px;
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  background: var(--bg-elevated);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-0.6deg);
 }
 
 .storageHeader {
   display: flex;
   justify-content: space-between;
   margin-bottom: 6px;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .progressBar {
-  height: 6px;
+  height: 12px;
   overflow: hidden;
-  border-radius: var(--radius-full);
+  border-radius: 8px;
+  border: 2px solid var(--border-visible);
   background: var(--bg-secondary);
 }
 
 .progressFill {
   height: 100%;
-  border-radius: inherit;
-  background: var(--accent-gradient);
+  border-radius: 4px;
+  background: var(--sticky-green);
+  border-right: 1.5px solid var(--border-visible);
   transition: width var(--transition-slow);
 }
 
 .storageText {
   margin-top: 6px;
-  color: var(--text-tertiary);
-  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .collapsedStorageIcon {
   display: flex;
   justify-content: center;
   margin-top: 8px;
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .treeSkeleton {
@@ -257,9 +323,10 @@
 }
 
 .skeletonItem {
-  height: 12px;
-  margin-bottom: 10px;
-  border-radius: var(--radius-full);
+  height: 16px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  border: 1px dashed var(--border-subtle);
   background: var(--bg-secondary);
   animation: shimmer 1.5s infinite linear;
 }

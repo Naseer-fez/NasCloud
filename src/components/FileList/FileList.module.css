@@ -1,56 +1,73 @@
 .gridContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 20px;
 }
 
 .gridCard {
-  min-height: 140px;
+  min-height: 155px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 8px;
-  padding: 16px;
+  padding: 18px 16px;
   cursor: pointer;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch);
+  box-shadow: 3px 3px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
   transition: 
     background var(--duration-fast) var(--ease-apple),
     border-color var(--duration-fast) var(--ease-apple),
-    transform var(--duration-fast) var(--ease-apple);
+    transform var(--duration-fast) var(--ease-spring),
+    box-shadow var(--duration-fast) var(--ease-apple);
+}
+
+.gridCard:nth-child(even) {
+  transform: rotate(0.6deg);
 }
 
 .gridCard:hover {
   background: var(--bg-secondary);
-  border-color: var(--border-visible);
+  transform: scale(1.03) rotate(0deg) translateY(-3px);
+  box-shadow: 4px 4px 0px var(--border-visible);
 }
 
 .gridCard:active {
-  transform: scale(0.97); /* Soft press */
+  transform: scale(0.98) translateY(2px);
+  box-shadow: 1px 1px 0px var(--border-visible);
 }
 
 .gridCard.selected {
-  background: rgba(81, 105, 100, 0.12);
-  border-color: var(--accent);
+  background: var(--sticky-yellow);
+  border-color: var(--border-visible);
+  box-shadow: 4px 4px 0px var(--border-visible);
+  transform: scale(1.02) rotate(-0.2deg);
+}
+
+.gridCard.selected .gridName,
+.gridCard.selected .gridMeta,
+.gridCard.selected .gridIcon {
+  color: var(--sticky-text, #1f2937);
 }
 
 .gridOverflow {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 28px;
-  height: 28px;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   opacity: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  transition: opacity var(--duration-fast), background var(--duration-fast);
+  border: 1.5px solid var(--border-visible);
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  box-shadow: 1px 1px 0px var(--border-visible);
+  transform: none;
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
 }
 
 .gridCard:hover .gridOverflow,
@@ -58,17 +75,23 @@
   opacity: 1;
 }
 
+.gridOverflow:hover {
+  transform: scale(1.1);
+  background: var(--bg-secondary);
+}
+
 .gridIcon,
 .rowIcon {
   display: inline-flex;
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .gridName {
   min-width: 0;
   color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -76,15 +99,16 @@
 
 .gridMeta {
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
 }
 
 .listContainer {
   overflow: hidden;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch);
+  box-shadow: 4px 4px 0px var(--border-visible);
 }
 
 .headerRow,
@@ -96,15 +120,15 @@
 }
 
 .headerRow {
-  min-height: 38px;
-  padding: 0 16px;
-  color: var(--text-tertiary);
-  background: rgba(255, 255, 255, 0.01);
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 11px;
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border-bottom: 2px dashed var(--border-visible);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
 }
 
 .listBody {
@@ -113,13 +137,13 @@
 }
 
 .row {
-  min-height: 48px;
-  padding: 0 16px;
+  min-height: 50px;
+  padding: 0 18px;
   cursor: pointer;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-subtle);
   background: transparent;
-  transition: background var(--duration-fast);
+  transition: background var(--duration-fast), transform var(--duration-fast);
 }
 
 .row:last-child {
@@ -128,11 +152,21 @@
 
 .row:hover {
   background: var(--bg-secondary);
+  transform: translateX(2px);
 }
 
 .row.selected {
-  background: rgba(81, 105, 100, 0.12);
-  color: var(--text-primary);
+  background: var(--sticky-yellow);
+  color: var(--sticky-text, #1f2937);
+  font-weight: 700;
+}
+
+.row.selected .colName,
+.row.selected .colSize,
+.row.selected .colModified,
+.row.selected .rowName,
+.row.selected .rowIcon {
+  color: var(--sticky-text, #1f2937);
 }
 
 .colName {
@@ -146,16 +180,22 @@
   min-width: 0;
   overflow: hidden;
   color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.row.selected .rowName {
+  font-weight: 700;
 }
 
 .colSize,
 .colModified {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
 }
 
 .colAction {
@@ -164,19 +204,23 @@
 }
 
 .overflowBtn {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  color: var(--text-primary);
   background: transparent;
+  box-shadow: none;
+  transform: none;
   transition: background var(--duration-fast), color var(--duration-fast);
 }
 
 .overflowBtn:hover {
   color: var(--text-primary);
   background: var(--bg-secondary);
+  border-color: var(--border-visible);
+  transform: scale(1.1);
 }
 
 @media (max-width: 768px) {
@@ -190,7 +234,7 @@
   }
 
   .row {
-    min-height: 60px; /* Larger touch target for mobile */
+    min-height: 60px;
   }
 
   .colSize,

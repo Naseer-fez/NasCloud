@@ -4,7 +4,7 @@ import { useToast } from '../../context/ToastContext';
 import { renameFile } from '../../api/endpoints';
 import styles from './RenameModal.module.css';
 
-export default function RenameModal({ isOpen, onClose, item, onSuccess }) {
+export default function RenameModal({ isOpen, onClose, item, onSuccess, isDemo = false }) {
   const { userid } = useAuth();
   const { addToast } = useToast();
   const [newName, setNewName] = useState('');
@@ -40,6 +40,13 @@ export default function RenameModal({ isOpen, onClose, item, onSuccess }) {
     e.preventDefault();
     const trimmed = newName.trim();
     if (!trimmed || trimmed === item.name) {
+      onClose();
+      return;
+    }
+
+    if (isDemo) {
+      addToast(`Renamed to "${trimmed}" successfully.`, 'success');
+      onSuccess?.(trimmed);
       onClose();
       return;
     }

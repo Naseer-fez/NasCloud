@@ -15,10 +15,11 @@ import { getStructure, getUserStats } from '../../api/endpoints';
 import { SIDEBAR_REFRESH_EVENT } from '../../config';
 import { useAuth } from '../../context/AuthContext';
 import { formatBytes, isFolder, itemPath, normalizePath } from '../../utils/files';
+import { getDemoTree } from '../../utils/demoData';
 import NasCloudLogo from '../common/NasCloudLogo';
 import styles from './Sidebar.module.css';
 
-export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
+export default function Sidebar({ collapsed, onToggle, isMobile, onClose, isDemo = false }) {
   const { userid } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -34,6 +35,11 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
   }, [location.pathname]);
 
   const fetchTree = useCallback(async () => {
+    if (isDemo) {
+      setTreeLoading(false);
+      setTree(getDemoTree());
+      return;
+    }
     if (userid === null || userid === undefined) return;
     setTreeLoading(true);
     try {
@@ -44,9 +50,13 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
     } finally {
       setTreeLoading(false);
     }
-  }, [userid]);
+  }, [userid, isDemo]);
 
   const fetchStorage = useCallback(async () => {
+    if (isDemo) {
+      setStorage({ usedspace: 2450000000, remainingspace: 7550000000 });
+      return;
+    }
     if (userid === null || userid === undefined) return;
     try {
       const data = await getUserStats(userid);
@@ -54,7 +64,7 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
     } catch (err) {
       console.error('Failed to load user stats:', err);
     }
-  }, [userid]);
+  }, [userid, isDemo]);
 
   useEffect(() => {
     fetchTree();
@@ -89,8 +99,9 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
 
   const navigateToFolder = useCallback((path) => {
     const normalized = normalizePath(path);
-    navigate(normalized ? `/folder/${encodeURIComponent(normalized)}` : '/');
-  }, [navigate]);
+    const basePath = isDemo ? '/demo' : '';
+    navigate(normalized ? `${basePath}/folder/${encodeURIComponent(normalized)}` : (basePath || '/'));
+  }, [navigate, isDemo]);
 
   const renderTreeItem = (item, depth = 0, parentPath = '') => {
     const path = itemPath(item, parentPath);
@@ -135,7 +146,7 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
   return (
     <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
       <div className={styles.brand}>
-        <button className={styles.logo} onClick={() => navigate('/')} title="PersonalDrive">
+        <button className={styles.logo} onClick={() => navigate(isDemo ? '/demo' : '/')} title="PersonalDrive">
           <NasCloudLogo size={24} className={styles.logoIcon} />
           {!collapsed && <span className={styles.logoText}>PersonalDrive</span>}
         </button>
@@ -146,8 +157,8 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
 
       <nav className={styles.nav}>
         <div
-          className={`${styles.treeItem} ${location.pathname === '/' ? styles.active : ''}`}
-          onClick={() => navigate('/')}
+          className={`${styles.treeItem} ${(isDemo ? location.pathname === '/demo' : location.pathname === '/') ? styles.active : ''}`}
+          onClick={() => navigate(isDemo ? '/demo' : '/')}
           title="Home"
           style={{ paddingLeft: collapsed ? '14px' : '16px' }}
         >
@@ -176,8 +187,8 @@ export default function Sidebar({ collapsed, onToggle, isMobile, onClose }) {
         <div className={styles.divider} />
 
         <div
-          className={`${styles.treeItem} ${location.pathname === '/trash' ? styles.active : ''}`}
-          onClick={() => navigate('/trash')}
+          className={`${styles.treeItem} ${(isDemo ? location.pathname === '/demo/trash' : location.pathname === '/trash') ? styles.active : ''}`}
+          onClick={() => navigate(isDemo ? '/demo/trash' : '/trash')}
           title="Trash"
           style={{ paddingLeft: collapsed ? '14px' : '16px' }}
         >

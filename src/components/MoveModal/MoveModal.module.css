@@ -1,9 +1,8 @@
 .backdrop {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(31, 41, 55, 0.45);
+  backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,70 +10,90 @@
 }
 
 .modal {
+  position: relative;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch);
+  padding: 28px 24px 24px;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   box-shadow: var(--shadow-xl);
-  animation: modalPresent var(--duration-normal) var(--ease-apple) forwards;
+  transform: rotate(-0.5deg);
+  animation: modalPresent var(--duration-normal) var(--ease-spring) forwards;
   display: flex;
   flex-direction: column;
 }
 
+.modal::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 80px;
+  height: 24px;
+  background: var(--tape-color);
+  border-left: 2px dashed rgba(31, 41, 55, 0.25);
+  border-right: 2px dashed rgba(31, 41, 55, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
 .modal h3 {
-  font-size: 16px;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 4px;
-  letter-spacing: -0.01em;
 }
 
 .subtitle {
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
   color: var(--text-secondary);
   margin-bottom: 16px;
 }
 
 .treeContainer {
   background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 6px 0;
+  border: 2px dashed var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  padding: 8px 0;
   max-height: 240px;
   overflow-y: auto;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .treeRow {
-  height: 32px;
+  height: 36px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px;
+  padding: 0 14px;
   cursor: pointer;
-  color: var(--text-secondary);
-  font-size: 13px;
-  transition: background var(--duration-fast), color var(--duration-fast);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  transition: background var(--duration-fast);
 }
 
 .treeRow:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateX(2px);
 }
 
 .selectedRow {
-  background: rgba(81, 105, 100, 0.15) !important;
+  background: var(--sticky-yellow) !important;
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .chevron {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-tertiary);
   cursor: pointer;
-  width: 12px;
+  width: 14px;
   display: inline-flex;
   justify-content: center;
   transition: transform var(--duration-fast);
@@ -85,12 +104,12 @@
 }
 
 .placeholderChevron {
-  width: 12px;
+  width: 14px;
 }
 
 .folderIcon {
-  font-size: 14px;
-  color: var(--accent);
+  font-size: 16px;
+  color: var(--text-primary);
 }
 
 .folderName {
@@ -100,7 +119,8 @@
 }
 
 .error {
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
   color: var(--danger);
   margin-bottom: 12px;
 }
@@ -113,44 +133,56 @@
 }
 
 .btnCancel {
-  height: 36px;
-  padding: 0 16px;
-  border-radius: var(--radius-md);
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 13px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-sketch-btn);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-visible);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
   cursor: pointer;
-  transition: background var(--duration-fast);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(0.4deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .btnCancel:hover {
   background: var(--bg-secondary);
-  color: var(--text-primary);
-}
-
-.btnCancel:active {
-  transform: scale(0.97);
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
 .btnSubmit {
-  height: 36px;
-  padding: 0 16px;
-  border-radius: var(--radius-md);
-  background: var(--accent-gradient);
-  border: none;
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 13px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-sketch-btn);
+  background: var(--sticky-yellow);
+  border: 2px solid var(--border-visible);
+  color: var(--sticky-text, #1f2937);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
   cursor: pointer;
-  transition: opacity var(--duration-fast);
+  box-shadow: 2px 2px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .btnSubmit:hover {
-  opacity: 0.9;
+  background: #fde047;
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 3px 3px 0px var(--border-visible);
 }
 
-.btnSubmit:active {
-  transform: scale(0.97);
+@keyframes modalPresent {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(-0.5deg);
+  }
 }

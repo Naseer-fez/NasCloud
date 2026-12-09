@@ -1,43 +1,56 @@
 .menu {
-  min-width: 190px;
+  min-width: 195px;
   position: fixed;
   z-index: var(--z-dropdown);
-  padding: 4px;
+  padding: 6px;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  animation: contentAppear var(--duration-fast) var(--ease-apple) forwards;
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch-sm);
+  box-shadow: 4px 4px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  animation: contentAppear var(--duration-fast) var(--ease-spring) forwards;
 }
 
 .item {
   width: 100%;
-  min-height: 32px;
+  min-height: 36px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-xs);
-  color: var(--text-secondary);
+  gap: 10px;
+  padding: 4px 12px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sketch-sm);
+  color: var(--text-primary);
   background: transparent;
-  font-size: 13px;
-  font-weight: 500;
+  box-shadow: none;
+  transform: none;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: background var(--duration-fast), color var(--duration-fast);
+  transition: background var(--duration-fast), border-color var(--duration-fast);
 }
 
 .item:hover {
-  color: var(--text-primary);
-  background: var(--bg-secondary);
+  color: var(--sticky-text, #1f2937);
+  background: var(--sticky-yellow);
+  border-color: var(--border-visible);
+  box-shadow: 1px 1px 0px var(--border-visible);
+  transform: translateX(2px) rotate(-0.4deg);
 }
 
 .divider {
-  height: 1px;
+  height: 2px;
   margin: 4px 6px;
-  background: var(--border-subtle);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-subtle),
+    var(--border-subtle) 4px,
+    transparent 4px,
+    transparent 8px
+  );
 }
 
 .danger {
@@ -45,6 +58,7 @@
 }
 
 .danger:hover {
-  color: #FFFFFF;
-  background: var(--danger) !important;
+  color: #991b1b !important;
+  background: var(--sticky-pink) !important;
+  border-color: var(--danger) !important;
 }

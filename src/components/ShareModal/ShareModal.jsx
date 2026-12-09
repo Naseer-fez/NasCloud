@@ -5,7 +5,7 @@ import { shareFile } from '../../api/endpoints';
 import { FRONTEND_URL } from '../../config';
 import styles from './ShareModal.module.css';
 
-export default function ShareModal({ isOpen, onClose, item }) {
+export default function ShareModal({ isOpen, onClose, item, isDemo = false }) {
   const { userid } = useAuth();
   const { addToast } = useToast();
   const [link, setLink] = useState('');
@@ -19,6 +19,13 @@ export default function ShareModal({ isOpen, onClose, item }) {
     setLink('');
     setError('');
     setCopied(false);
+
+    if (isDemo) {
+      setLoading(false);
+      setLink(`${window.location.origin}/demo/shared-file/${encodeURIComponent(item.name || 'document')}`);
+      return;
+    }
+
     setLoading(true);
 
     shareFile(userid, item.path)
