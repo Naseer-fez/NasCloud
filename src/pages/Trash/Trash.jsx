@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useLocation, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { getTrashData, recoverFromTrash, deleteFromTrash } from '../../api/endpoints';
+import { getDemoTrash, saveDemoTrash, getDemoTree, saveDemoTree } from '../../utils/demoData';
 import DeleteConfirmModal from '../../components/DeleteConfirmModal/DeleteConfirmModal';
 import { SIDEBAR_REFRESH_EVENT } from '../../config';
 import styles from './Trash.module.css';
@@ -21,15 +23,24 @@ function getFileIcon(name) {
   return '📄';
 }
 
-export default function Trash() {
+export default function Trash({ isDemo: isDemoProp = false }) {
   const { userid } = useAuth();
   const { addToast } = useToast();
+  const location = useLocation();
+  const outletCtx = useOutletContext();
+  const isDemo = Boolean(isDemoProp || outletCtx?.isDemo || location.pathname.startsWith('/demo'));
 
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const fetchTrashContents = useCallback(async () => {
+    if (isDemo) {
+      setLoading(false);
+      setItems(getDemoTrash());
+      return;
+    }
+
     if (userid === null || userid === undefined) return;
 
     setLoading(true);
@@ -50,7 +61,7 @@ export default function Trash() {
     } finally {
       setLoading(false);
     }
-  }, [userid, addToast]);
+  }, [userid, addToast, isDemo]);
 
   useEffect(() => {
     fetchTrashContents();
@@ -58,6 +69,25 @@ export default function Trash() {
 
   const handleRestore = async (item) => {
     addToast(`Restoring "${item.name}"...`, 'info');
+
+    if (isDemo) {
+      const currentTrash = getDemoTrash().filter((t) => t.path !== item.path);
+      saveDemoTrash(currentTrash);
+      const tree = getDemoTree();
+      tree.push({
+        name: item.name,
+        type: item.type || 'file',
+        size: item.size || 1024,
+        modified: new Date().toISOString(),
+        path: item.originalPath || item.name,
+      });
+      saveDemoTree(tree);
+      addToast(`Restored "${item.name}" successfully (Demo).`, 'success');
+      fetchTrashContents();
+      window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+      return;
+    }
+
     try {
       await recoverFromTrash(userid, item.path);
       addToast(`Restored "${item.name}" successfully.`, 'success');
@@ -71,6 +101,17 @@ export default function Trash() {
 
   const handlePermanentDelete = async () => {
     if (!deleteTarget) return;
+
+    if (isDemo) {
+      const currentTrash = getDemoTrash().filter((t) => t.path !== deleteTarget.path);
+      saveDemoTrash(currentTrash);
+      addToast(`Permanently deleted "${deleteTarget.name}" (Demo).`, 'success');
+      setDeleteTarget(null);
+      fetchTrashContents();
+      window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+      return;
+    }
+
     try {
       await deleteFromTrash(userid, deleteTarget.path);
       addToast(`Permanently deleted "${deleteTarget.name}".`, 'success');

@@ -1,10 +1,12 @@
 .container {
-  padding: 24px 32px;
+  padding: 24px 36px 40px;
   display: flex;
   flex-direction: column;
   flex: 1;
   background: var(--bg-primary);
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .header {
@@ -13,15 +15,16 @@
 }
 
 .header h2 {
-  font-size: 24px;
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 4px;
-  letter-spacing: -0.02em;
 }
 
 .subtitle {
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
   color: var(--text-secondary);
 }
 
@@ -30,8 +33,9 @@
 }
 
 .loading {
-  color: var(--text-secondary);
-  font-size: 13px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
   text-align: center;
   padding: 40px;
 }
@@ -42,53 +46,55 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 64px 24px;
+  padding: 54px 28px;
   background: var(--bg-elevated);
-  border: 1px dashed var(--border-visible);
-  border-radius: var(--radius-lg);
-  max-width: 460px;
+  border: 2px dashed var(--border-visible);
+  border-radius: var(--radius-sketch);
+  max-width: 480px;
   margin: 40px auto 0;
-  box-shadow: var(--shadow-sm);
-  animation: contentAppear var(--duration-normal) var(--ease-apple) forwards;
+  box-shadow: 4px 4px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  animation: contentAppear var(--duration-normal) var(--ease-spring) forwards;
 }
 
 .emptyIcon {
-  font-size: 40px;
+  font-size: 44px;
   margin-bottom: 12px;
-  color: var(--text-tertiary);
 }
 
 .empty h3 {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
   margin-bottom: 6px;
   color: var(--text-primary);
 }
 
 .empty p {
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .table {
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-visible);
+  border-radius: var(--radius-sketch);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: 4px 4px 0px var(--border-visible);
 }
 
 .tableHeader {
   display: flex;
   padding: 12px 20px;
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--text-tertiary);
-  font-size: 11px;
+  border-bottom: 2px dashed var(--border-visible);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: rgba(255, 255, 255, 0.01);
+  letter-spacing: 0.02em;
+  background: var(--bg-secondary);
 }
 
 .row {
@@ -117,14 +123,14 @@
 }
 
 .rowIcon {
-  font-size: 18px;
-  color: var(--text-secondary);
+  font-size: 20px;
 }
 
 .rowName {
-  font-size: 13px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -132,49 +138,51 @@
 
 .colActions {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .btnRestore {
-  height: 30px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(48, 209, 88, 0.12);
-  border: 1px solid rgba(48, 209, 88, 0.2);
-  color: var(--success);
-  font-size: 12px;
-  font-weight: 600;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-sketch-btn);
+  background: var(--sticky-green);
+  border: 1.5px solid var(--border-visible);
+  color: #15803d;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  box-shadow: 1.5px 1.5px 0px var(--border-visible);
+  transform: rotate(-0.5deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .btnRestore:hover {
-  background: rgba(48, 209, 88, 0.2);
-}
-
-.btnRestore:active {
-  transform: scale(0.96);
+  background: #86efac;
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 2px 2px 0px var(--border-visible);
 }
 
 .btnDelete {
-  height: 30px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 69, 58, 0.12);
-  border: 1px solid rgba(255, 69, 58, 0.2);
-  color: var(--danger);
-  font-size: 12px;
-  font-weight: 600;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-sketch-btn);
+  background: var(--sticky-pink);
+  border: 1.5px solid var(--border-visible);
+  color: #991b1b;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  box-shadow: 1.5px 1.5px 0px var(--border-visible);
+  transform: rotate(0.5deg);
+  transition: transform var(--duration-fast), background var(--duration-fast);
 }
 
 .btnDelete:hover {
-  background: rgba(255, 69, 58, 0.2);
-}
-
-.btnDelete:active {
-  transform: scale(0.96);
+  background: #fca5a5;
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 2px 2px 0px var(--border-visible);
 }
 
 @media (max-width: 600px) {
