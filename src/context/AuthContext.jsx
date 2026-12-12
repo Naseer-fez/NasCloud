@@ -1,5 +1,13 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import { AUTH_TOKEN_KEY, AUTH_USER_ID_KEY, MAIN_ACCESS_CODE_KEY, MAIN_TOKEN_KEY } from '../config';
+import { 
+  AUTH_TOKEN_KEY, 
+  AUTH_USER_ID_KEY, 
+  MAIN_ACCESS_CODE_KEY, 
+  MAIN_TOKEN_KEY,
+  CLIENT_BACKEND_URL_KEY,
+  MAIN_USERNAME_KEY,
+  MAIN_PASSWORD_KEY
+} from '../config';
 import { API_BASE_URL } from '../config';
 import { centralResolve } from '../api/centralServer';
 import { saveBackendUrl } from '../api/backendUrl';
@@ -37,7 +45,7 @@ export function AuthProvider({ children }) {
   const [state, dispatch] = useReducer(authReducer, initialState, () => {
     const token = localStorage.getItem(AUTH_TOKEN_KEY);
     const userid = localStorage.getItem(AUTH_USER_ID_KEY);
-    if (token && userid) {
+    if (token && userid !== null && userid !== undefined && userid !== '') {
       return {
         token,
         userid: parseInt(userid, 10),
@@ -48,12 +56,9 @@ export function AuthProvider({ children }) {
   });
 
   useEffect(() => {
-    if (state.isAuthenticated) {
+    if (state.isAuthenticated && state.token) {
       localStorage.setItem(AUTH_TOKEN_KEY, state.token);
       localStorage.setItem(AUTH_USER_ID_KEY, String(state.userid));
-    } else {
-      localStorage.removeItem(AUTH_TOKEN_KEY);
-      localStorage.removeItem(AUTH_USER_ID_KEY);
     }
   }, [state.isAuthenticated, state.token, state.userid]);
 
@@ -103,8 +108,38 @@ export function AuthProvider({ children }) {
   };
 
   const logout = () => {
-    localStorage.clear();
-    document.documentElement.removeAttribute('data-theme');
+    const theme = localStorage.getItem('theme');
+    const rememberMe = localStorage.getItem('nascloud_remember_me');
+    const savedCode = localStorage.getItem(MAIN_ACCESS_CODE_KEY);
+    const savedAccessPass = localStorage.getItem('cached_access_password');
+    const savedUser = localStorage.getItem(MAIN_USERNAME_KEY);
+    const savedPass = localStorage.getItem(MAIN_PASSWORD_KEY);
+    const lastMode = localStorage.getItem('nascloud_last_login_mode');
+
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_USER_ID_KEY);
+    localStorage.removeItem(MAIN_TOKEN_KEY);
+    localStorage.removeItem(CLIENT_BACKEND_URL_KEY);
+
+    // Invalidate structure caches
+    const cacheKeys = ['structure_cache', 'home_folders_cache', 'folder_count_cache', 'storage_stats_cache'];
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key && cacheKeys.some((prefix) => key.startsWith(prefix))) {
+        localStorage.removeItem(key);
+      }
+    }
+
+    if (theme) localStorage.setItem('theme', theme);
+    if (rememberMe) localStorage.setItem('nascloud_remember_me', rememberMe);
+    if (rememberMe !== 'false') {
+      if (savedCode) localStorage.setItem(MAIN_ACCESS_CODE_KEY, savedCode);
+      if (savedAccessPass) localStorage.setItem('cached_access_password', savedAccessPass);
+      if (savedUser) localStorage.setItem(MAIN_USERNAME_KEY, savedUser);
+      if (savedPass) localStorage.setItem(MAIN_PASSWORD_KEY, savedPass);
+      if (lastMode) localStorage.setItem('nascloud_last_login_mode', lastMode);
+    }
+
     dispatch({ type: 'LOGOUT' });
   };
 

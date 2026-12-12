@@ -12,8 +12,8 @@ export default function ClientRegister() {
   const { addToast } = useToast();
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState(() => localStorage.getItem('client_username') || '');
+  const [email, setEmail] = useState(() => localStorage.getItem('client_email') || '');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -75,6 +75,8 @@ export default function ClientRegister() {
       }
 
       const loginData = await loginRes.json();
+      localStorage.setItem('client_username', username.trim());
+      if (email.trim()) localStorage.setItem('client_email', email.trim());
       login(loginData.return, loginData.userid ?? 1);
       addToast('Account created successfully!', 'success');
       logFez('Client registration completed', { backendUrl, userid: loginData.userid ?? 1 });
