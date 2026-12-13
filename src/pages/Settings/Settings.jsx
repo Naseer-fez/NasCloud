@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { updateAccount, deleteAccount } from '../../api/endpoints';
+import { useTheme } from '../../utils/theme';
 import styles from './Settings.module.css';
 
-export default function Settings() {
+export default function Settings({ isDemo: isDemoProp = false }) {
   const { logout } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+  const outletCtx = useOutletContext();
+  const isDemo = Boolean(isDemoProp || outletCtx?.isDemo || location.pathname.startsWith('/demo'));
 
   // Settings form states
   const [username, setUsername] = useState('');
@@ -23,13 +27,19 @@ export default function Settings() {
   const [delLoading, setDelLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
-  // Theme state (restricted to 'dark' or 'light')
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const { theme, setTheme: setGlobalTheme } = useTheme();
 
   const handleUpdate = async (e) => {
     e.preventDefault();
     if (!username.trim() && !email.trim() && !password) {
       setError('Please fill in at least one field to update.');
+      return;
+    }
+
+    if (isDemo) {
+      addToast('Demo: Account settings updated successfully.', 'success');
+      setPassword('');
+      setError('');
       return;
     }
 
@@ -61,6 +71,12 @@ export default function Settings() {
       return;
     }
 
+    if (isDemo) {
+      addToast('Demo: Account deletion simulated.', 'info');
+      navigate('/home');
+      return;
+    }
+
     setDelLoading(true);
     setDelError('');
     try {
@@ -78,11 +94,9 @@ export default function Settings() {
   };
 
   const handleThemeChange = (newTheme) => {
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
+    setGlobalTheme(newTheme);
     addToast(
-      `Theme updated to ${newTheme === 'light' ? 'Ocean Blue (Light)' : 'Cosmic Blue (Dark)'}`, 
+      `Theme updated to ${newTheme === 'dark' ? 'Slate Chalkboard (Dark)' : 'Notebook Paper (Light)'}`, 
       'success'
     );
   };
@@ -155,7 +169,7 @@ export default function Settings() {
               onClick={() => handleThemeChange('dark')}
             >
               <span className={styles.themePreviewDark}></span>
-              Cosmic Blue (Dark)
+              Slate Chalkboard (Dark)
             </button>
             
             <button
@@ -164,7 +178,7 @@ export default function Settings() {
               onClick={() => handleThemeChange('light')}
             >
               <span className={styles.themePreviewLight}></span>
-              Ocean Blue (Light)
+              Notebook Paper (Light)
             </button>
           </div>
         </div>
