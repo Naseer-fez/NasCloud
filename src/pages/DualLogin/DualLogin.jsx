@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { useTheme } from '../../utils/theme';
 import { API_BASE_URL, ALLOW_USERS_KEY, AUTH_TOKEN_KEY, MAIN_USERNAME_KEY, MAIN_PASSWORD_KEY, MAIN_API_KEY_STORAGE, MAIN_ACCESS_CODE_KEY, MAIN_TOKEN_KEY, SINGLE_USER_ID } from '../../config';
 import { saveBackendUrl } from '../../api/backendUrl';
 import { logFez } from '../../utils/testLogger';
@@ -9,16 +11,31 @@ import styles from './DualLogin.module.css';
 import NasCloudLogo from '../../components/common/NasCloudLogo';
 
 export default function DualLogin() {
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const { addToast } = useToast();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
-  const [mode, setMode] = useState('access'); // 'access', 'admin', 'register'
-  const [clipState, setClipState] = useState('clippedLeft'); // 'clippedLeft', 'revealed', 'clippedRight'
+  const [rememberMe, setRememberMe] = useState(() => {
+    return localStorage.getItem('nascloud_remember_me') !== 'false';
+  });
 
-  // Access Drive state
-  const [accessCode, setAccessCode] = useState('');
-  const [accessPassword, setAccessPassword] = useState('');
+  const [mode, setMode] = useState(() => {
+    return localStorage.getItem('nascloud_last_login_mode') || 'access';
+  });
+  const [clipState, setClipState] = useState(() => {
+    const lastMode = localStorage.getItem('nascloud_last_login_mode');
+    return (lastMode === 'admin' || lastMode === 'register') ? 'revealed' : 'clippedLeft';
+  });
+
+  // Access Drive state (remembered from cache)
+  const [accessCode, setAccessCode] = useState(() => {
+    return localStorage.getItem(MAIN_ACCESS_CODE_KEY) || '';
+  });
+  const [accessPassword, setAccessPassword] = useState(() => {
+    const shouldRemember = localStorage.getItem('nascloud_remember_me') !== 'false';
+    return shouldRemember ? (localStorage.getItem('cached_access_password') || '') : '';
+  });
   const [accessLoading, setAccessLoading] = useState(false);
   const [accessError, setAccessError] = useState('');
 
@@ -29,14 +46,37 @@ export default function DualLogin() {
   const [regLoading, setRegLoading] = useState(false);
   const [regError, setRegError] = useState('');
 
-  // Admin Login state
-  const [adminUsername, setAdminUsername] = useState('');
-  const [adminPassword, setAdminPassword] = useState('');
+  // Admin Login state (remembered from cache)
+  const [adminUsername, setAdminUsername] = useState(() => {
+    return localStorage.getItem(MAIN_USERNAME_KEY) || '';
+  });
+  const [adminPassword, setAdminPassword] = useState(() => {
+    const shouldRemember = localStorage.getItem('nascloud_remember_me') !== 'false';
+    return shouldRemember ? (localStorage.getItem(MAIN_PASSWORD_KEY) || '') : '';
+  });
   const [adminLoading, setAdminLoading] = useState(false);
   const [adminError, setAdminError] = useState('');
 
+  // Auto-redirect if already authenticated or admin session exists
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/', { replace: true });
+      return;
+    }
+
+    const lastMode = localStorage.getItem('nascloud_last_login_mode');
+    if (lastMode === 'admin') {
+      const storedUsername = localStorage.getItem(MAIN_USERNAME_KEY);
+      const storedPassword = localStorage.getItem(MAIN_PASSWORD_KEY);
+      if (storedUsername && storedPassword) {
+        navigate('/dashboard', { replace: true });
+      }
+    }
+  }, [isAuthenticated, navigate]);
+
   // Coordinated mode switching function
   const changeMode = (newMode) => {
+    localStorage.setItem('nascloud_last_login_mode', newMode);
     if (newMode === 'admin') {
       const storedUsername = localStorage.getItem(MAIN_USERNAME_KEY);
       const storedPassword = localStorage.getItem(MAIN_PASSWORD_KEY);
@@ -111,8 +151,22 @@ export default function DualLogin() {
       const backendUrl = saveBackendUrl(urlData.url);
       const allowUsers = urlData.allowusers !== undefined ? urlData.allowusers : true;
 
-      // 3. Store backend URL and allowusers flag
-      localStorage.setItem(MAIN_ACCESS_CODE_KEY, accessCode.trim());
+      // 3. Store backend URL, credentials & session info
+      localStorage.setItem('nascloud_last_login_mode', 'access');
+      localStorage.setItem('nascloud_remember_me', String(rememberMe));
+
+      if (rememberMe) {
+        localStorage.setItem(MAIN_ACCESS_CODE_KEY, accessCode.trim());
+        if (accessPassword) {
+          localStorage.setItem('cached_access_password', accessPassword);
+        } else {
+          localStorage.removeItem('cached_access_password');
+        }
+      } else {
+        localStorage.removeItem(MAIN_ACCESS_CODE_KEY);
+        localStorage.removeItem('cached_access_password');
+      }
+
       localStorage.setItem(MAIN_TOKEN_KEY, token);
       localStorage.setItem(ALLOW_USERS_KEY, String(!!allowUsers));
       logFez('Main server resolved backend URL', { backendUrl, allowUsers });
@@ -202,8 +256,17 @@ export default function DualLogin() {
       const data = await response.json();
 
       // Store session info & credentials from structured JSON response
-      localStorage.setItem(MAIN_USERNAME_KEY, adminUsername);
-      localStorage.setItem(MAIN_PASSWORD_KEY, adminPassword);
+      localStorage.setItem('nascloud_last_login_mode', 'admin');
+      localStorage.setItem('nascloud_remember_me', String(rememberMe));
+
+      if (rememberMe) {
+        localStorage.setItem(MAIN_USERNAME_KEY, adminUsername.trim());
+        localStorage.setItem(MAIN_PASSWORD_KEY, adminPassword);
+      } else {
+        localStorage.removeItem(MAIN_USERNAME_KEY);
+        localStorage.removeItem(MAIN_PASSWORD_KEY);
+      }
+
       localStorage.setItem(MAIN_API_KEY_STORAGE, data.api_key || '');
       localStorage.setItem(MAIN_ACCESS_CODE_KEY, data.code || '');
 
@@ -221,6 +284,31 @@ export default function DualLogin() {
     <div className={styles.container}>
       <Link to="/home" className={styles.homeLink}>← Back to Home</Link>
       
+      <button
+        onClick={toggleTheme}
+        style={{
+          position: 'absolute',
+          top: '24px',
+          right: '24px',
+          zIndex: 100,
+          background: 'var(--bg-elevated)',
+          border: '1.5px solid var(--border-visible)',
+          borderRadius: 'var(--radius-sketch-btn)',
+          padding: '6px 12px',
+          cursor: 'pointer',
+          color: 'var(--text-primary)',
+          boxShadow: '2px 2px 0px var(--border-visible)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: 'rotate(-1deg)'
+        }}
+        title={theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'}
+        aria-label="Toggle theme"
+      >
+        {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
+
       {/* Shared Toggle Switch */}
       <div className={styles.switchBox}>
         <label className={styles.switch}>
@@ -272,6 +360,35 @@ export default function DualLogin() {
                       onChange={(e) => setAccessPassword(e.target.value)}
                       disabled={accessLoading || mode !== 'access'}
                     />
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '4px 0 14px 0' }}>
+                    <input
+                      type="checkbox"
+                      id="rememberAccess"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      disabled={accessLoading || mode !== 'access'}
+                      style={{
+                        accentColor: 'var(--sticky-yellow)',
+                        width: '18px',
+                        height: '18px',
+                        cursor: 'pointer'
+                      }}
+                    />
+                    <label
+                      htmlFor="rememberAccess"
+                      style={{
+                        fontFamily: 'var(--font-heading)',
+                        fontSize: '1.05rem',
+                        fontWeight: 600,
+                        color: 'var(--text-primary)',
+                        cursor: 'pointer',
+                        userSelect: 'none'
+                      }}
+                    >
+                      Remember me on this device
+                    </label>
                   </div>
 
                   {accessError && <p className={styles.errorMessage}>{accessError}</p>}
@@ -402,6 +519,35 @@ export default function DualLogin() {
                         onChange={(e) => setAdminPassword(e.target.value)}
                         disabled={adminLoading || mode === 'access'}
                       />
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '4px 0 14px 0' }}>
+                      <input
+                        type="checkbox"
+                        id="rememberAdmin"
+                        checked={rememberMe}
+                        onChange={(e) => setRememberMe(e.target.checked)}
+                        disabled={adminLoading || mode === 'access'}
+                        style={{
+                          accentColor: 'var(--sticky-yellow)',
+                          width: '18px',
+                          height: '18px',
+                          cursor: 'pointer'
+                        }}
+                      />
+                      <label
+                        htmlFor="rememberAdmin"
+                        style={{
+                          fontFamily: 'var(--font-heading)',
+                          fontSize: '1.05rem',
+                          fontWeight: 600,
+                          color: 'var(--text-primary)',
+                          cursor: 'pointer',
+                          userSelect: 'none'
+                        }}
+                      >
+                        Remember me on this device
+                      </label>
                     </div>
 
                     {adminError && <p className={styles.errorMessage}>{adminError}</p>}
