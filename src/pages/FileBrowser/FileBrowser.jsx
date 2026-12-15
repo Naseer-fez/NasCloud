@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { AlertTriangle, FolderOpen, UploadCloud } from 'lucide-react';
 import { createFolder, deleteFile, downloadFile, getStructure } from '../../api/endpoints';
 import { DRIVE_REFRESH_EVENT, SIDEBAR_REFRESH_EVENT } from '../../config';
@@ -15,7 +15,8 @@ import ShareModal from '../../components/ShareModal/ShareModal';
 import BulkActionBar from '../../components/BulkActionBar/BulkActionBar';
 import Skeleton from '../../components/common/Skeleton';
 import Toolbar from '../../components/Toolbar/Toolbar';
-import { getChildrenAtPath, isFolder, itemPath, normalizePath } from '../../utils/files';
+import { getChildrenAtPath, injectIntoTree, isFolder, itemPath, normalizePath } from '../../utils/files';
+import { getDemoTree, saveDemoTree, getDemoTrash, saveDemoTrash } from '../../utils/demoData';
 import styles from './FileBrowser.module.css';
 
 async function traverseEntry(entry, parentPath = '') {
@@ -51,11 +52,14 @@ async function traverseEntry(entry, parentPath = '') {
   });
 }
 
-export default function FileBrowser() {
+export default function FileBrowser({ isDemo: isDemoProp = false }) {
   const { folderId } = useParams();
   const { userid } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+  const outletContext = useOutletContext();
+  const isDemo = Boolean(isDemoProp || outletContext?.isDemo || location.pathname.startsWith('/demo'));
 
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -85,6 +89,37 @@ export default function FileBrowser() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const fetchFolderData = useCallback(async (force = false) => {
+    if (isDemo) {
+      if (force) {
+        setIsRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+      setError(null);
+      try {
+        const data = getDemoTree();
+        let items = [];
+        if (currentFolderPath) {
+          items = getChildrenAtPath(data, currentFolderPath);
+        } else if (Array.isArray(data)) {
+          items = data;
+        } else if (data?.children) {
+          items = data.children;
+        }
+        setFiles(items);
+        if (force) {
+          addToast('Drive refreshed successfully.', 'success');
+          window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+        }
+      } catch (err) {
+        setError(err.message || 'Failed to load demo folder contents.');
+      } finally {
+        setLoading(false);
+        setIsRefreshing(false);
+      }
+      return;
+    }
+
     if (userid === null || userid === undefined) return;
 
     if (force) {
@@ -123,7 +158,7 @@ export default function FileBrowser() {
       setLoading(false);
       setIsRefreshing(false);
     }
-  }, [userid, currentFolderPath, addToast]);
+  }, [userid, currentFolderPath, addToast, isDemo]);
 
   useEffect(() => {
     fetchFolderData();
@@ -181,8 +216,9 @@ export default function FileBrowser() {
 
   const handleNavigate = useCallback((path) => {
     const normalized = normalizePath(path);
-    navigate(normalized ? `/folder/${encodeURIComponent(normalized)}` : '/');
-  }, [navigate]);
+    const basePath = isDemo ? '/demo' : '';
+    navigate(normalized ? `${basePath}/folder/${encodeURIComponent(normalized)}` : (basePath || '/'));
+  }, [navigate, isDemo]);
 
   const handleItemClick = useCallback((event, item) => {
     const id = getItemId(item);
@@ -260,6 +296,24 @@ export default function FileBrowser() {
       const fileArrays = await Promise.all(filesPromises);
       const allFiles = fileArrays.flat();
       if (allFiles.length > 0) {
+        if (isDemo) {
+          const tree = getDemoTree();
+          allFiles.forEach((f) => {
+            const itemPathVal = currentFolderPath ? `${currentFolderPath}/${f.name}` : f.name;
+            injectIntoTree(tree, currentFolderPath, {
+              name: f.name,
+              type: 'file',
+              size: f.size || 2048,
+              path: itemPathVal,
+              modified: new Date().toISOString(),
+            });
+          });
+          saveDemoTree(tree);
+          addToast(`Uploaded ${allFiles.length} demo file(s).`, 'success');
+          fetchFolderData();
+          window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+          return;
+        }
         addToast(`Preparing ${allFiles.length} upload(s)...`, 'info');
         window.dispatchEvent(new CustomEvent('nascloud-upload-trigger', {
           detail: { files: allFiles, directory: currentFolderPath },
@@ -267,6 +321,24 @@ export default function FileBrowser() {
       }
     } else if (event.dataTransfer.files?.length) {
       const droppedFiles = Array.from(event.dataTransfer.files);
+      if (isDemo) {
+        const tree = getDemoTree();
+        droppedFiles.forEach((f) => {
+          const itemPathVal = currentFolderPath ? `${currentFolderPath}/${f.name}` : f.name;
+          injectIntoTree(tree, currentFolderPath, {
+            name: f.name,
+            type: 'file',
+            size: f.size || 2048,
+            path: itemPathVal,
+            modified: new Date().toISOString(),
+          });
+        });
+        saveDemoTree(tree);
+        addToast(`Uploaded ${droppedFiles.length} demo file(s).`, 'success');
+        fetchFolderData();
+        window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+        return;
+      }
       addToast(`Preparing ${droppedFiles.length} upload(s)...`, 'info');
       window.dispatchEvent(new CustomEvent('nascloud-upload-trigger', {
         detail: { files: droppedFiles, directory: currentFolderPath },
@@ -295,6 +367,22 @@ export default function FileBrowser() {
     const itemType = isFolder(item) ? 'folder' : 'file';
     addToast(`Preparing download for ${itemType} "${item.name}"...`, 'info');
 
+    if (isDemo) {
+      const filename = isFolder(item) ? `${item.name}.zip` : item.name;
+      const content = `NasCloud Demo\nItem: ${item.name}\nPath: ${filePath}\nType: ${itemType}\nSize: ${item.size || 0} bytes\nTimestamp: ${new Date().toISOString()}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      addToast(`Downloaded demo "${item.name}".`, 'success');
+      return;
+    }
+
     try {
       const result = await downloadFile(userid, filePath);
       const url = URL.createObjectURL(result.blob);
@@ -309,12 +397,20 @@ export default function FileBrowser() {
     } catch (err) {
       addToast(err.message || 'Download failed.', 'error');
     }
-  }, [userid, currentFolderPath, addToast]);
+  }, [userid, currentFolderPath, addToast, isDemo]);
 
   const handleBulkDownload = useCallback(async () => {
     if (selectedItems.length === 0 || isBulkDownloading) return;
     setIsBulkDownloading(true);
     addToast(`Preparing ${selectedItems.length} download(s)...`, 'info');
+
+    if (isDemo) {
+      setTimeout(() => {
+        setIsBulkDownloading(false);
+        addToast(`Successfully downloaded ${selectedItems.length} demo item(s).`, 'success');
+      }, 500);
+      return;
+    }
 
     let successCount = 0;
     let failCount = 0;
@@ -343,7 +439,7 @@ export default function FileBrowser() {
     } else {
       addToast(`Downloaded ${successCount} item(s), ${failCount} failed.`, 'warning');
     }
-  }, [selectedItems, isBulkDownloading, userid, currentFolderPath, addToast]);
+  }, [selectedItems, isBulkDownloading, userid, currentFolderPath, addToast, isDemo]);
 
   const handleContextAction = useCallback((actionId, item) => {
     switch (actionId) {
@@ -376,7 +472,26 @@ export default function FileBrowser() {
   };
 
   const handleCreateFolder = async (name) => {
-    const folderPath = normalizePath(`${newFolderDirectory || ''}/${name.trim()}`);
+    const parentDir = newFolderDirectory || currentFolderPath;
+    const folderPath = normalizePath(`${parentDir || ''}/${name.trim()}`);
+
+    if (isDemo) {
+      const tree = getDemoTree();
+      const newFolderItem = {
+        name: name.trim(),
+        type: 'folder',
+        path: folderPath,
+        modified: new Date().toISOString(),
+        children: []
+      };
+      injectIntoTree(tree, parentDir, newFolderItem);
+      saveDemoTree(tree);
+      addToast(`Folder "${name.trim()}" created.`, 'success');
+      fetchFolderData();
+      window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+      return;
+    }
+
     await createFolder(userid, folderPath);
     addToast(`Folder "${name.trim()}" created.`, 'success');
     fetchFolderData();
@@ -384,19 +499,98 @@ export default function FileBrowser() {
   };
 
   const handleUploadFiles = (selectedFiles) => {
+    const fileList = Array.from(selectedFiles);
+    if (isDemo) {
+      const tree = getDemoTree();
+      fileList.forEach((f) => {
+        const itemPathVal = currentFolderPath ? `${currentFolderPath}/${f.name}` : f.name;
+        injectIntoTree(tree, currentFolderPath, {
+          name: f.name,
+          type: 'file',
+          size: f.size || 2048,
+          path: itemPathVal,
+          modified: new Date().toISOString(),
+        });
+      });
+      saveDemoTree(tree);
+      addToast(`Uploaded ${fileList.length} demo file(s).`, 'success');
+      fetchFolderData();
+      window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+      return;
+    }
     window.dispatchEvent(new CustomEvent('nascloud-upload-trigger', {
-      detail: { files: Array.from(selectedFiles), directory: currentFolderPath },
+      detail: { files: fileList, directory: currentFolderPath },
     }));
   };
 
   const handleUploadFolder = (selectedFiles) => {
+    const fileList = Array.from(selectedFiles);
+    if (isDemo) {
+      const tree = getDemoTree();
+      fileList.forEach((f) => {
+        const itemPathVal = currentFolderPath ? `${currentFolderPath}/${f.webkitRelativePath || f.name}` : (f.webkitRelativePath || f.name);
+        injectIntoTree(tree, currentFolderPath, {
+          name: f.name,
+          type: 'file',
+          size: f.size || 2048,
+          path: itemPathVal,
+          modified: new Date().toISOString(),
+        });
+      });
+      saveDemoTree(tree);
+      addToast(`Uploaded demo folder items (${fileList.length}).`, 'success');
+      fetchFolderData();
+      window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+      return;
+    }
     window.dispatchEvent(new CustomEvent('nascloud-upload-trigger', {
-      detail: { files: Array.from(selectedFiles), directory: currentFolderPath, isFolderUpload: true },
+      detail: { files: fileList, directory: currentFolderPath, isFolderUpload: true },
     }));
   };
 
   const handleDeleteConfirm = async () => {
     if (deleteItems.length === 0) return;
+
+    if (isDemo) {
+      if (!deleteIsPermanent) {
+        const currentTrash = getDemoTrash();
+        const newTrashItems = deleteItems.map((item) => ({
+          name: item.name,
+          path: itemPath(item, currentFolderPath),
+          type: item.type || 'file',
+          originalPath: itemPath(item, currentFolderPath),
+          size: item.size || 1024,
+          modified: new Date().toISOString(),
+        }));
+        saveDemoTrash([...currentTrash, ...newTrashItems]);
+      }
+
+      const deletePaths = new Set(deleteItems.map((item) => normalizePath(itemPath(item, currentFolderPath))));
+      const removeRecursive = (list) => {
+        return list.filter((item) => {
+          const p = normalizePath(item.path);
+          if (deletePaths.has(p)) return false;
+          if (item.children) {
+            item.children = removeRecursive(item.children);
+          }
+          return true;
+        });
+      };
+      const tree = getDemoTree();
+      const updatedTree = removeRecursive(tree);
+      saveDemoTree(updatedTree);
+      addToast(
+        deleteIsPermanent
+          ? `Permanently deleted ${deleteItems.length} item(s).`
+          : `Moved ${deleteItems.length} item(s) to Trash.`,
+        'success'
+      );
+      setSelectedIds(new Set());
+      setDeleteItems([]);
+      fetchFolderData();
+      window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
+      return;
+    }
 
     let successCount = 0;
     for (const item of deleteItems) {
@@ -428,6 +622,28 @@ export default function FileBrowser() {
       setSelectedIds(new Set());
       setLastSelectedId(null);
     }
+  };
+
+  const handleRenameSuccess = (newName) => {
+    if (isDemo && renameItem && newName) {
+      const tree = getDemoTree();
+      const oldPath = normalizePath(itemPath(renameItem, currentFolderPath));
+      const renameRecursive = (list) => {
+        list.forEach((item) => {
+          if (normalizePath(item.path) === oldPath) {
+            item.name = newName;
+            const parts = item.path.split('/');
+            parts[parts.length - 1] = newName;
+            item.path = parts.join('/');
+          }
+          if (item.children) renameRecursive(item.children);
+        });
+      };
+      renameRecursive(tree);
+      saveDemoTree(tree);
+    }
+    fetchFolderData();
+    window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
   };
 
   return (
@@ -536,10 +752,8 @@ export default function FileBrowser() {
         isOpen={!!renameItem}
         onClose={() => setRenameItem(null)}
         item={renameItem}
-        onSuccess={() => {
-          fetchFolderData();
-          window.dispatchEvent(new CustomEvent(SIDEBAR_REFRESH_EVENT));
-        }}
+        isDemo={isDemo}
+        onSuccess={handleRenameSuccess}
       />
 
       <NewFolderModal
@@ -553,6 +767,7 @@ export default function FileBrowser() {
         isOpen={moveItems.length > 0}
         onClose={() => setMoveItems([])}
         items={moveItems}
+        isDemo={isDemo}
         onSuccess={() => {
           setSelectedIds(new Set());
           fetchFolderData();
@@ -564,6 +779,7 @@ export default function FileBrowser() {
         isOpen={!!shareItem}
         onClose={() => setShareItem(null)}
         item={shareItem}
+        isDemo={isDemo}
       />
 
       <DeleteConfirmModal
